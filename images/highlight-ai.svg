@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420" role="img" aria-labelledby="title desc">
+ <title id="title">AI checklist generation</title>
+ <desc id="desc">Natural language prompt transforms into a structured checklist.</desc>
+ <defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#1a3044"/>
+ <stop offset="100%" stop-color="#0b1016"/>
+ </linearGradient>
+ <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#50b8c6"/>
+ <stop offset="100%" stop-color="#4a93ff"/>
+ </linearGradient>
+ </defs>
+ <rect width="560" height="420" rx="24" fill="url(#bg)"/>
+ <rect x="36" y="36" width="488" height="348" rx="20" fill="rgba(17,26,54,0.55)" stroke="rgba(174,214,208,0.18)"/>
+ <rect x="64" y="72" width="200" height="120" rx="18" fill="rgba(92,200,182,0.1)" stroke="rgba(174,214,208,0.22)"/>
+ <text x="84" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="12" fill="#9dbfbb">You type</text>
+ <text x="84" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#ebf3f2">Plan my move</text>
+ <text x="84" y="158" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="16" font-weight="700" fill="#ebf3f2">across town</text>
+ <path d="M276 132h48" stroke="url(#brand)" stroke-width="3" stroke-linecap="round"/>
+ <polygon points="324,132 312,126 312,138" fill="#4a93ff"/>
+ <circle cx="300" cy="132" r="18" fill="rgba(80,184,198,0.18)" stroke="rgba(80,184,198,0.45)"/>
+ <text x="300" y="137" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#50b8c6">AI</text>
+ <rect x="348" y="64" width="148" height="220" rx="18" fill="rgba(17,26,54,0.95)" stroke="rgba(174,214,208,0.22)"/>
+ <text x="368" y="96" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#ebf3f2">Moving checklist</text>
+ <g>
+ <rect x="368" y="112" width="14" height="14" rx="3" fill="none" stroke="#50b8c6" stroke-width="2"/>
+ <rect x="390" y="112" width="86" height="10" rx="5" fill="rgba(255,255,255,0.16)"/>
+ <rect x="368" y="138" width="14" height="14" rx="3" fill="none" stroke="#50b8c6" stroke-width="2"/>
+ <rect x="390" y="138" width="72" height="10" rx="5" fill="rgba(255,255,255,0.16)"/>
+ <rect x="368" y="164" width="14" height="14" rx="3" fill="#50b8c6"/>
+ <rect x="390" y="164" width="96" height="10" rx="5" fill="rgba(255,255,255,0.16)"/>
+ <rect x="368" y="190" width="14" height="14" rx="3" fill="none" stroke="#50b8c6" stroke-width="2"/>
+ <rect x="390" y="190" width="80" height="10" rx="5" fill="rgba(255,255,255,0.16)"/>
+ <rect x="368" y="216" width="14" height="14" rx="3" fill="none" stroke="#50b8c6" stroke-width="2"/>
+ <rect x="390" y="216" width="92" height="10" rx="5" fill="rgba(255,255,255,0.16)"/>
+ </g>
+ <rect x="64" y="232" width="420" height="96" rx="16" fill="rgba(92,200,182,0.08)" stroke="rgba(174,214,208,0.14)"/>
+ <text x="84" y="264" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#50b8c6">Structured in seconds</text>
+ <text x="84" y="290" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="12" fill="#c2d9d6">Room-by-room packing, utilities, documents ready to edit.</text>
+</svg>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="Moving checklist">
+ <defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3044"/><stop offset="100%" stop-color="#0b1016"/></linearGradient>
+ <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#50b8c6"/><stop offset="100%" stop-color="#50b8c6"/></linearGradient>
+ </defs>
+ <rect width="400" height="240" rx="16" fill="url(#bg)"/>
+ <rect x="24" y="24" width="352" height="192" rx="14" fill="rgba(17,26,54,0.7)" stroke="rgba(174,214,208,0.18)"/>
+ <rect x="48" y="56" width="64" height="64" rx="10" fill="url(#brand)" opacity="0.85"/>
+ <rect x="56" y="64" width="48" height="12" rx="4" fill="#071820" opacity="0.35"/>
+ <rect x="56" y="82" width="48" height="12" rx="4" fill="#071820" opacity="0.35"/>
+ <rect x="56" y="100" width="32" height="12" rx="4" fill="#071820" opacity="0.35"/>
+ <text x="128" y="78" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#ebf3f2">Moving day</text>
+ <text x="128" y="102" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="11" fill="#c2d9d6">Pack kitchen · Transfer utilities</text>
+ <text x="128" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="11" fill="#c2d9d6">Update address · Final walkthrough</text>
+</svg>

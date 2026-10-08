@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240" role="img" aria-label="Project kickoff checklist">
+ <defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a3044"/><stop offset="100%" stop-color="#0b1016"/></linearGradient>
+ <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#50b8c6"/><stop offset="100%" stop-color="#4a93ff"/></linearGradient>
+ </defs>
+ <rect width="400" height="240" rx="16" fill="url(#bg)"/>
+ <rect x="24" y="24" width="352" height="192" rx="14" fill="rgba(17,26,54,0.7)" stroke="rgba(174,214,208,0.18)"/>
+ <path d="M80 136 L80 88 L96 72 H112 L128 88 V136 Z" fill="url(#brand)" opacity="0.85"/>
+ <circle cx="104" cy="104" r="10" fill="#071820" opacity="0.2"/>
+ <text x="128" y="88" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#ebf3f2">Project kickoff</text>
+ <text x="128" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="11" fill="#c2d9d6">Define scope · First milestones</text>
+ <text x="128" y="130" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="11" fill="#c2d9d6">Turn ideas into first steps</text>
+</svg>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="640" viewBox="0 0 560 640" role="img" aria-labelledby="title desc">
+ <title id="title">TidyTick app preview</title>
+ <desc id="desc">iPhone mockup showing an AI-generated camping checklist in TidyTick.</desc>
+ <defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#1a3044"/>
+ <stop offset="100%" stop-color="#0b1016"/>
+ </linearGradient>
+ <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#50b8c6"/>
+ <stop offset="100%" stop-color="#50b8c6"/>
+ </linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0%" stop-color="#4a93ff"/>
+ <stop offset="100%" stop-color="#50b8c6"/>
+ </linearGradient>
+ <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+ <feGaussianBlur stdDeviation="18" result="blur"/>
+ <feMerge>
+ <feMergeNode in="blur"/>
+ <feMergeNode in="SourceGraphic"/>
+ </feMerge>
+ </filter>
+ </defs>
+ <rect width="560" height="640" rx="28" fill="url(#bg)"/>
+ <circle cx="420" cy="120" r="90" fill="#50b8c6" opacity="0.12" filter="url(#glow)"/>
+ <circle cx="120" cy="520" r="70" fill="#4a93ff" opacity="0.14" filter="url(#glow)"/>
+ <rect x="150" y="48" width="260" height="544" rx="38" fill="#071018" stroke="rgba(174,214,208,0.35)" stroke-width="3"/>
+ <rect x="168" y="78" width="224" height="36" rx="18" fill="rgba(255,255,255,0.06)"/>
+ <circle cx="280" cy="96" r="5" fill="rgba(255,255,255,0.25)"/>
+ <rect x="168" y="130" width="120" height="14" rx="7" fill="url(#brand)" opacity="0.9"/>
+ <rect x="168" y="156" width="190" height="10" rx="5" fill="rgba(255,255,255,0.18)"/>
+ <rect x="168" y="188" width="224" height="88" rx="16" fill="rgba(92,200,182,0.12)" stroke="rgba(174,214,208,0.22)"/>
+ <text x="182" y="214" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="11" fill="#9dbfbb">Prompt</text>
+ <text x="182" y="238" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600" fill="#ebf3f2">5-day camping trip prep</text>
+ <text x="182" y="258" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="11" fill="#9dbfbb">Generated in seconds</text>
+ <rect x="168" y="292" width="224" height="250" rx="18" fill="rgba(17,26,54,0.92)" stroke="rgba(174,214,208,0.18)"/>
+ <text x="188" y="322" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="14" font-weight="700" fill="#ebf3f2">Camping checklist</text>
+ <g fill="none" stroke="#50b8c6" stroke-width="2">
+ <rect x="188" y="340" width="16" height="16" rx="4"/>
+ <rect x="188" y="372" width="16" height="16" rx="4"/>
+ <rect x="188" y="404" width="16" height="16" rx="4" fill="#50b8c6"/>
+ <path d="M192 412l3 3 7-7" stroke="#071018" stroke-width="2" fill="none"/>
+ <rect x="188" y="436" width="16" height="16" rx="4"/>
+ <rect x="188" y="468" width="16" height="16" rx="4"/>
+ </g>
+ <text x="214" y="353" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="12" fill="#c2d9d6">Shelter and sleep essentials</text>
+ <text x="214" y="385" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="12" fill="#c2d9d6">Cooking kit and food plan</text>
+ <text x="214" y="417" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="12" fill="#c2d9d6">Weather-safe clothing</text>
+ <text x="214" y="449" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="12" fill="#c2d9d6">Safety and first aid</text>
+ <text x="214" y="481" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="12" fill="#c2d9d6">Navigation and power backup</text>
+ <rect x="188" y="508" width="184" height="18" rx="9" fill="rgba(255,255,255,0.08)"/>
+ <rect x="188" y="508" width="112" height="18" rx="9" fill="url(#brand)"/>
+ <text x="280" y="521" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="10" font-weight="700" fill="#072026">3 of 5 done</text>
+ <rect x="168" y="556" width="224" height="44" rx="22" fill="url(#brand)"/>
+ <text x="280" y="583" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="13" font-weight="700" fill="#072026">Generate checklist</text>
+</svg>

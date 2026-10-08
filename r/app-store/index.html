@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get TidyTick — App Store</title>
+  <meta name="robots" content="noindex,follow">
+  <script src="/analytics-config.js"></script>
+  <script src="/app-store-config.js"></script>
+  <script defer src="/site.js"></script>
+</head>
+<body data-page-name="app_store_redirect">
+  <p>Opening the App Store…</p>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+
+      function redirect() {
+        const resolver = window.tidytickResolveAppStoreURL;
+        const platform = params.get("platform") || "";
+        const url =
+          typeof resolver === "function"
+            ? resolver(platform)
+            : "https://apps.apple.com/us/search?term=TidyTick";
+        window.location.replace(url);
+      }
+
+      if (window.tidytickAnalytics) {
+        window.tidytickAnalytics.track("app_store_redirect", {
+          location: "redirect",
+          label: params.get("utm_campaign") || "direct",
+          utm_source: params.get("utm_source") || "",
+          utm_medium: params.get("utm_medium") || "",
+          utm_campaign: params.get("utm_campaign") || ""
+        });
+        setTimeout(redirect, 120);
+      } else {
+        document.addEventListener("DOMContentLoaded", function () {
+          if (window.tidytickAnalytics) {
+            window.tidytickAnalytics.track("app_store_redirect", {
+              location: "redirect",
+              label: params.get("utm_campaign") || "direct"
+            });
+          }
+          setTimeout(redirect, 120);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

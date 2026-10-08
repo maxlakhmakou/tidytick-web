@@ -1,0 +1,43 @@
+{
+  "name": "TidyTick",
+  "website": "https://tidytick.app/",
+  "app_store_url": "https://apps.apple.com/us/search?term=TidyTick",
+  "platforms": ["iOS", "iPadOS", "macOS"],
+  "category": "ProductivityApplication",
+  "positioning": "AI checklist app for practical life planning on Apple platforms",
+  "core_use_cases": [
+    "Trip preparation checklists",
+    "Moving and home setup checklists",
+    "Event and shopping planning checklists",
+    "Personal routine execution"
+  ],
+  "key_features": [
+    "AI checklist generation from natural-language prompts",
+    "Manual list creation and task editing",
+    "Templates for common scenarios",
+    "Task reminders",
+    "Widgets and Live Activities",
+    "iCloud Drive markdown sync"
+  ],
+  "competitor_context": {
+    "todoist": "General-purpose task and team management",
+    "ticktick": "All-in-one task, calendar, habit, and focus suite",
+    "any_do": "Simple personal task planning and reminders"
+  },
+  "support": {
+    "email": "support@tidytick.app",
+    "privacy_email": "privacy@tidytick.app",
+    "support_url": "https://tidytick.app/support/",
+    "privacy_url": "https://tidytick.app/privacy/",
+    "terms_url": "https://tidytick.app/terms/",
+    "pricing_url": "https://tidytick.app/pricing/"
+  },
+  "legal_entity": {
+    "name": "Maksim Lakhmakou",
+    "form": "individual entrepreneur (JDG, Poland)",
+    "nip": "7011097538",
+    "regon": "522601103",
+    "country": "PL"
+  },
+  "last_updated": "2026-08-20"
+}

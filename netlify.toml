@@ -1,0 +1,16 @@
+# Static site — repo root is the publish root.
+[build]
+  publish = "."
+  command = "python3 -m unittest discover -s tests -p 'test_*.py'"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Content-Type = "image/svg+xml; charset=utf-8"
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Content-Type = "image/svg+xml; charset=utf-8"
+    Cache-Control = "public, max-age=604800, immutable"

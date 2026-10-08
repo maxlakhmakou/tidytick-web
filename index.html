@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>TidyTick — AI Checklist App for Apple Platforms</title>
+  <meta name="description" content="TidyTick turns ideas into practical checklists on iPhone, iPad, and Mac. Create lists with AI, edit manually, set reminders, and stay on track with widgets and Live Activities.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://tidytick.app/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM crawler guide">
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Extended LLM context">
+  <link rel="alternate" type="application/json" href="/agent-facts.json" title="Agent facts">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TidyTick — AI Checklist App for Apple Platforms">
+  <meta property="og:description" content="From travel planning to moving day, TidyTick generates and manages practical checklists in seconds on iPhone, iPad, and Mac.">
+  <meta property="og:url" content="https://tidytick.app/">
+  <meta property="og:image" content="https://tidytick.app/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TidyTick — AI Checklist App for Apple Platforms">
+  <meta name="twitter:description" content="Generate checklists with AI on Apple platforms, then finish faster with reminders, widgets, and Live Activities.">
+  <meta name="twitter:image" content="https://tidytick.app/og-image.svg">
+  <link rel="icon" href="/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/analytics-config.js"></script>
+  <script src="/app-store-config.js"></script>
+  <script defer src="/site.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["SoftwareApplication", "MobileApplication"],
+      "name": "TidyTick",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": ["iOS", "macOS"],
+      "description": "TidyTick is an AI-powered checklist app for iPhone, iPad, and Mac that helps users turn natural language into practical to-do lists.",
+      "url": "https://tidytick.app/",
+      "downloadUrl": "https://apps.apple.com/us/search?term=TidyTick",
+      "installUrl": "https://apps.apple.com/us/search?term=TidyTick",
+      "featureList": [
+        "AI checklist generation",
+        "Manual list creation",
+        "Task reminders",
+        "Templates for common life events",
+        "Widgets and Live Activities",
+        "Local-first list management"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TidyTick"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is TidyTick?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TidyTick is a checklist app for Apple platforms that helps you create practical lists faster using AI prompts, templates, and manual editing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is TidyTick a project management app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TidyTick is focused on practical personal checklists for real-life scenarios. It prioritizes fast list creation, easy editing, and reminder-friendly execution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does TidyTick work without AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can create and manage lists manually, use templates, and set reminders even when you do not use AI generation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I get support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Visit the support page at tidytick.app/support for troubleshooting, account help, and feature requests."
+          }
+        }
+      ]
+    }
+  </script>
+</head>
+<body data-page-name="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="TidyTick home">
+        <img class="brand-mark" src="/images/app-icon-128.png" width="32" height="32" alt="">
+        <span class="brand-text">TidyTick</span>
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="top-nav" id="primary-nav" aria-label="Primary">
+        <a href="#highlights" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="features">Features</a>
+        <a href="#how-it-works" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="how_it_works">How it works</a>
+        <a href="#use-cases" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="use_cases">Use cases</a>
+        <a href="#faq" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="faq">FAQ</a>
+        <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="pricing">Pricing</a>
+        <a href="/support/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="support">Support</a>
+        <a class="button button-small mobile-only-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store_mobile">Get on App Store</a>
+      </nav>
+      <a class="button button-small site-header-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store">Get on App Store</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Checklist productivity for real life</p>
+          <h1>Turn one sentence into a ready-to-use checklist.</h1>
+          <p class="lead">TidyTick helps you plan trips, moves, events, and routines in seconds. Generate with AI, customize your list, and stay on track with reminders.</p>
+          <div class="hero-actions">
+            <a class="button" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="hero" data-analytics-label="get_on_app_store">Get on App Store</a>
+            <a class="button button-ghost" href="/support/" data-analytics-event="web_support_cta_clicked" data-analytics-location="hero" data-analytics-label="need_support">Need support?</a>
+          </div>
+          <ul class="hero-stats" aria-label="TidyTick highlights">
+            <li><strong>AI-first</strong> checklist generation</li>
+            <li><strong>Local-first</strong> with optional iCloud Drive</li>
+            <li><strong>Widgets</strong> and Live Activities</li>
+          </ul>
+        </div>
+        <figure class="hero-visual">
+          <img src="/images/hero-checklist.svg" width="560" height="640" alt="TidyTick on iPhone showing an AI-generated camping checklist with progress tracking." loading="eager" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section id="highlights" class="section">
+      <div class="container">
+        <header class="section-header">
+          <h2>Why people use TidyTick</h2>
+          <p class="section-intro">Less setup, more doing. Each feature is built around a concrete outcome — from idea to finished checklist.</p>
+        </header>
+
+        <article class="highlight-row">
+          <figure class="highlight-media">
+            <img src="/images/highlight-ai.svg" width="560" height="420" alt="Natural language prompt transforming into a structured moving checklist." loading="lazy" decoding="async">
+          </figure>
+          <div class="highlight-copy">
+            <p class="highlight-tag">Core strength</p>
+            <h3>AI checklist generation</h3>
+            <p>Describe your goal in plain language and get a structured checklist in seconds. Moving, travel, events — TidyTick turns vague plans into actionable tasks you can edit immediately.</p>
+          </div>
+        </article>
+
+        <article class="highlight-row highlight-row-reverse">
+          <figure class="highlight-media">
+            <img src="/images/highlight-templates.svg" width="560" height="420" alt="Grid of TidyTick templates for travel, moving, events, home, school, and projects." loading="lazy" decoding="async">
+          </figure>
+          <div class="highlight-copy">
+            <p class="highlight-tag">Fast start</p>
+            <h3>Templates for common scenarios</h3>
+            <p>Start from curated templates when you do not want to write a prompt. Pick a scenario, customize tasks, and save lists you can reuse every week.</p>
+          </div>
+        </article>
+
+        <article class="highlight-row">
+          <figure class="highlight-media">
+            <img src="/images/highlight-manual.svg" width="560" height="420" alt="Manual checklist editing with add, reorder, and complete tasks." loading="lazy" decoding="async">
+          </figure>
+          <div class="highlight-copy">
+            <p class="highlight-tag">Full control</p>
+            <h3>Manual editing and creation</h3>
+            <p>Add, remove, and reorder tasks anytime. Build lists from scratch or refine AI output until every step matches how you actually work.</p>
+          </div>
+        </article>
+
+        <article class="highlight-row highlight-row-reverse">
+          <figure class="highlight-media">
+            <img src="/images/highlight-reminders.svg" width="560" height="420" alt="Checklist tasks with reminder chips and scheduled due times." loading="lazy" decoding="async">
+          </figure>
+          <div class="highlight-copy">
+            <p class="highlight-tag">Stay on track</p>
+            <h3>Reminder-friendly task tracking</h3>
+            <p>Set reminders on individual tasks so nothing slips through. Keep momentum without switching between a planner app and a reminder app.</p>
+          </div>
+        </article>
+
+        <article class="highlight-row">
+          <figure class="highlight-media">
+            <img src="/images/highlight-widgets.svg" width="560" height="420" alt="iPhone lock screen widget and Live Activity showing next checklist tasks." loading="lazy" decoding="async">
+          </figure>
+          <div class="highlight-copy">
+            <p class="highlight-tag">Apple-native</p>
+            <h3>Widgets and Live Activities</h3>
+            <p>See your next tasks on the lock screen and home screen. Live Activities keep your active checklist visible while you execute — no digging through apps.</p>
+          </div>
+        </article>
+
+        <article class="highlight-row highlight-row-reverse">
+          <figure class="highlight-media">
+            <img src="/images/highlight-local.svg" width="560" height="420" alt="Lists stored on device with optional iCloud Drive sync." loading="lazy" decoding="async">
+          </figure>
+          <div class="highlight-copy">
+            <p class="highlight-tag">Your data</p>
+            <h3>Local-first, sync when you want</h3>
+            <p>Lists live on your device and work offline. Turn on iCloud Drive when you want lists across your Apple devices — no mandatory account signup.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <header class="section-header section-header-center">
+          <h2>How it works</h2>
+          <p class="section-intro">Three steps from idea to done. No complex setup required.</p>
+        </header>
+        <ol class="steps steps-visual">
+          <li>
+            <figure class="step-media">
+              <img src="/images/step-describe.svg" width="320" height="240" alt="Step 1: type a natural language prompt." loading="lazy" decoding="async">
+            </figure>
+            <h3>1. Describe your scenario</h3>
+            <p>Type what you need to plan — moving, travel prep, event setup, or a weekly routine.</p>
+          </li>
+          <li>
+            <figure class="step-media">
+              <img src="/images/step-refine.svg" width="320" height="240" alt="Step 2: edit and refine the generated checklist." loading="lazy" decoding="async">
+            </figure>
+            <h3>2. Generate and refine</h3>
+            <p>Use AI output as a starting point, then add, remove, and reorder tasks to match your situation.</p>
+          </li>
+          <li>
+            <figure class="step-media">
+              <img src="/images/step-execute.svg" width="320" height="240" alt="Step 3: complete tasks with reminders and progress tracking." loading="lazy" decoding="async">
+            </figure>
+            <h3>3. Execute with confidence</h3>
+            <p>Track completion, set reminders, and finish the checklist without last-minute stress.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="use-cases" class="section">
+      <div class="container">
+        <header class="section-header">
+          <h2>Popular checklist scenarios</h2>
+          <p class="section-intro">TidyTick is built for everyday situations where fast planning matters most.</p>
+        </header>
+        <div class="card-grid card-grid-3">
+          <article class="card card-visual">
+            <figure class="card-media">
+              <img src="/images/usecase-moving.svg" width="360" height="220" alt="Moving checklist with boxes, utilities, and room-by-room tasks." loading="lazy" decoding="async">
+            </figure>
+            <h3>Moving and relocation</h3>
+            <p>Generate room-by-room plans so packing, documents, and utilities stay on track.</p>
+          </article>
+          <article class="card card-visual">
+            <figure class="card-media">
+              <img src="/images/usecase-travel.svg" width="360" height="220" alt="Travel packing checklist with weather-aware essentials." loading="lazy" decoding="async">
+            </figure>
+            <h3>Travel packing</h3>
+            <p>Turn destination, weather, and trip length into a practical checklist in seconds.</p>
+          </article>
+          <article class="card card-visual">
+            <figure class="card-media">
+              <img src="/images/usecase-events.svg" width="360" height="220" alt="Event planning checklist with timeline and shopping tasks." loading="lazy" decoding="async">
+            </figure>
+            <h3>Events and parties</h3>
+            <p>Organize timeline, shopping, and prep tasks so event day feels calmer.</p>
+          </article>
+          <article class="card card-visual">
+            <figure class="card-media">
+              <img src="/images/usecase-home.svg" width="360" height="220" alt="Home routine checklist for cleaning and weekly reset." loading="lazy" decoding="async">
+            </figure>
+            <h3>Home routines</h3>
+            <p>Set up recurring reset, cleaning, and weekly prep checklists you can reuse.</p>
+          </article>
+          <article class="card card-visual">
+            <figure class="card-media">
+              <img src="/images/usecase-school.svg" width="360" height="220" alt="School and family prep checklist with supplies and deadlines." loading="lazy" decoding="async">
+            </figure>
+            <h3>School and family prep</h3>
+            <p>Keep supplies, forms, appointments, and deadlines in one actionable list.</p>
+          </article>
+          <article class="card card-visual">
+            <figure class="card-media">
+              <img src="/images/usecase-projects.svg" width="360" height="220" alt="Project kickoff checklist with clear first steps." loading="lazy" decoding="async">
+            </figure>
+            <h3>Project kickoffs</h3>
+            <p>Start personal projects with clear first steps so planning turns into progress.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="container container-narrow">
+        <header class="section-header section-header-center">
+          <h2>Frequently asked questions</h2>
+        </header>
+        <details data-analytics-event="web_faq_toggled" data-analytics-label="who_is_tidytick_for">
+          <summary>Who is TidyTick for?</summary>
+          <p>TidyTick is for people who want clear checklists for concrete situations like moving, travel planning, shopping prep, and personal projects.</p>
+        </details>
+        <details data-analytics-event="web_faq_toggled" data-analytics-label="can_i_use_without_ai">
+          <summary>Can I use TidyTick without AI?</summary>
+          <p>Yes. You can create lists manually, edit generated lists, use templates, and track completion with reminders.</p>
+        </details>
+        <details data-analytics-event="web_faq_toggled" data-analytics-label="is_project_management_app">
+          <summary>Is TidyTick a project management app?</summary>
+          <p>TidyTick focuses on practical personal checklists and quick execution. It is built for speed and clarity rather than complex team project workflows.</p>
+        </details>
+        <details data-analytics-event="web_faq_toggled" data-analytics-label="premium_pricing">
+          <summary>Is TidyTick free? What does Premium include?</summary>
+          <p>Free includes unlimited manual lists, 3 AI checklist generations per month, basic templates, widgets, and iCloud Drive sync. Premium unlocks unlimited AI, every template, and bulk export. See <a href="/pricing/">pricing</a> for subscription terms.</p>
+        </details>
+        <details data-analytics-event="web_faq_toggled" data-analytics-label="how_to_contact_support">
+          <summary>How do I contact support?</summary>
+          <p>Visit <a href="/support/" data-analytics-event="web_support_cta_clicked" data-analytics-location="faq" data-analytics-label="support_page_link">tidytick.app/support</a> or email <a href="mailto:support@tidytick.app" data-analytics-event="web_support_email_clicked" data-analytics-location="faq" data-analytics-label="support_email">support@tidytick.app</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <h2>Start your next checklist in under a minute</h2>
+          <p>Get TidyTick on the App Store and turn planning friction into clear progress.</p>
+          <a class="button" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="final_cta" data-analytics-label="get_on_app_store">Get on App Store</a>
+        </div>
+        <figure class="cta-visual">
+          <img src="/images/cta-download.svg" width="560" height="420" alt="Get TidyTick on the App Store." loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-footer">TidyTick</p>
+        <p class="footer-tagline">AI checklist app for practical life planning.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/support/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="support">Support</a>
+        <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="pricing">Pricing</a>
+        <a href="/privacy/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="privacy">Privacy</a>
+        <a href="/terms/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="terms">Terms</a>
+        <a href="/llms.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_txt">LLMs</a>
+        <a href="/llms-full.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_full_txt">LLMs Full</a>
+        <a href="/sitemap.xml" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="sitemap">Sitemap</a>
+      </nav>
+      <p class="copyright">Copyright <span id="current-year"></span> TidyTick</p>
+    </div>
+  </footer>
+</body>
+</html>
