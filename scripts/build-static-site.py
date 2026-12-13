@@ -19,7 +19,8 @@ PUBLIC_FILES = (
     "_headers", "styles.css", "site.js", "analytics-config.js",
     "favicon-32.png", "apple-touch-icon.png", "og-image.png",
     "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "agent-facts.json",
-    "images/app-icon-128.png",
+    "images/app-icon-128.png", "images/app-icon-256.png", "images/app-icon-512.png",
+    "favicon.svg", "apple-touch-icon.svg", "og-image.svg",
 )
 
 
@@ -51,7 +52,8 @@ def store_redirects(config):
 def build(destination):
     versions = {
         file: hashlib.sha256((ROOT / file).read_bytes()).hexdigest()[:12]
-        for file in ("styles.css", "site.js")
+        for file in ("styles.css", "site.js", "favicon.svg", "favicon-32.png",
+                     "apple-touch-icon.png", "images/app-icon-128.png")
     }
     files = [ROOT / path for path in PUBLIC_FILES]
     files.extend(sorted((ROOT / "images").glob("*.webp")))

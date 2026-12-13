@@ -4,6 +4,13 @@ Static marketing site for [TidyTick](https://tidytick.app) — product pages, le
 
 The iOS/macOS app lives in the [tidytick](https://github.com/maxlakhmakou/tidytick) repository.
 
+## Brand assets
+
+The app repository owns `AppIcon.icon`. From that checkout run
+`scripts/export-brand-icons.sh ../tidytick-web`. Preview the social card with
+`scripts/og-preview.html` at 1200 × 630 and export it as `og-image.png`.
+The site build includes the PNG and SVG icons and versions their URLs by content.
+
 ## Local preview
 
 ```bash

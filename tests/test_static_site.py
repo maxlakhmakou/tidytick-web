@@ -116,6 +116,17 @@ class StaticSiteTests(unittest.TestCase):
                 self.assertIn('href="/apple-touch-icon.png"', content)
                 self.assertIn('src="/images/app-icon-128.png"', content)
 
+    def test_brand_exports(self):
+        for size in (128, 256, 512, 32, 180):
+            name = {32: "favicon-32.png", 180: "apple-touch-icon.png"}.get(size, f"images/app-icon-{size}.png")
+            data = (REPO_ROOT / name).read_bytes()
+            self.assertEqual(data[:8], bytes.fromhex("89504e470d0a1a0a"))
+            self.assertEqual([int.from_bytes(data[i:i+4], "big") for i in (16, 20)], [size, size], name)
+        for file in ("favicon.svg", "apple-touch-icon.svg", "og-image.svg"):
+            svg = ET.parse(REPO_ROOT / file)
+            self.assertGreaterEqual(len(svg.findall(".//{http://www.w3.org/2000/svg}path")), 2, file)
+            self.assertNotIn("#50b8c6", self.read_text(file).lower())
+
     def test_worker_publishes_only_the_staged_site(self) -> None:
         import json
         config = json.loads(self.read_text("wrangler.json"))
@@ -133,6 +144,8 @@ class StaticSiteTests(unittest.TestCase):
 
             for page_path in dist.rglob("*.html"):
                 page = Page(page_path)
+                self.assertTrue(any(tag == "link" and urlsplit(a.get("href", "")).path == "/favicon.svg"
+                                    for tag, a in page.elements), page_path)
                 for tag, attrs in page.elements:
                     if tag == "img":
                         self.assertTrue(attrs.get("width"), f"{page_path}: image missing width")
