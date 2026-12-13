@@ -1,4 +1,8 @@
+.marketing-raw/
+
 .DS_Store
 *.swp
 .idea/
 .vscode/
+
+/dist/

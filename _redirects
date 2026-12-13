@@ -1,3 +1,0 @@
-# Canonical host: tidytick.app (apex). Netlify applies these on deploy.
-https://www.tidytick.app/*  https://tidytick.app/:splat  301!
-http://tidytick.app/*     https://tidytick.app/:splat  301!

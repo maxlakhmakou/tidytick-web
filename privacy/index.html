@@ -11,16 +11,18 @@
   <meta property="og:title" content="Privacy Policy — TidyTick">
   <meta property="og:description" content="TidyTick privacy policy: what data we collect, how we use Firebase Analytics, Crashlytics, and Adapty, and your choices.">
   <meta property="og:url" content="https://tidytick.app/privacy/">
-  <meta property="og:image" content="https://tidytick.app/og-image.svg">
+  <meta property="og:image" content="https://tidytick.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TidyTick checklist app on iPhone">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy Policy — TidyTick">
   <meta name="twitter:description" content="How TidyTick handles your data, analytics, crash reporting, and subscriptions.">
-  <meta name="twitter:image" content="https://tidytick.app/og-image.svg">
+  <meta name="twitter:image" content="https://tidytick.app/og-image.png">
   <link rel="icon" href="/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/analytics-config.js"></script>
-  <script src="/app-store-config.js"></script>
+  <script defer src="/analytics-config.js"></script>
   <script defer src="/site.js"></script>
 </head>
 <body data-page-name="privacy">
@@ -41,17 +43,19 @@
         <a href="/#faq" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="faq">FAQ</a>
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="pricing">Pricing</a>
         <a href="/support/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="support">Support</a>
-        <a class="button button-small mobile-only-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store_mobile">Get on App Store</a>
       </nav>
-      <a class="button button-small site-header-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store">Get on App Store</a>
+      <div class="store-links site-header-cta" role="group" aria-label="App Store downloads">
+        <a class="button button-small" href="/r/app-store/ios/" aria-label="App Store for iPhone and iPad" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="ios">iPhone &amp; iPad</a>
+        <a class="button button-small button-ghost" href="/r/app-store/mac/" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="mac">Mac App Store</a>
+      </div>
     </div>
   </header>
   <main id="main" class="section">
     <article class="container container-narrow legal-prose">
       <h1>Privacy Policy</h1>
-      <p><strong>Last updated:</strong> August 20, 2026</p>
+      <p><strong>Last updated:</strong> December 3, 2026</p>
       <p>TidyTick (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) operates the TidyTick apps for iPhone, iPad, Mac, and Apple Watch, the TidyTick Share Extension, widgets, and the website at tidytick.app. This Privacy Policy explains what personal information we process, why, and the choices you have.</p>
-      <p><strong>Summary:</strong> Your checklists stay on your device unless you turn on iCloud Drive sync. We use analytics and crash reporting to improve the app, Adapty to manage subscriptions, and cloud AI only when you request AI features. We do not sell personal information or use cross-app tracking.</p>
+      <p><strong>Summary:</strong> Locally created checklists are stored on your device. If you use iCloud sync or sharing, Apple processes the data needed for those features. We use analytics and crash reporting to improve the app, Adapty to manage subscriptions, and where enabled, cloud AI when you request AI features and the app routes your request to a cloud provider. We do not sell personal information or use cross-app tracking.</p>
 
       <h2>Who is responsible</h2>
       <p>The data controller for TidyTick is:</p>
@@ -78,15 +82,17 @@
         <li><strong>Product interaction</strong> — feature usage events (for example, list created, AI generation started, paywall viewed) via Firebase Analytics.</li>
         <li><strong>Crash and diagnostic data</strong> — crash logs and performance data via Firebase Crashlytics to identify and fix bugs.</li>
         <li><strong>Purchase and entitlement data</strong> — subscription status and purchase history via Adapty and Apple In-App Purchase. We do not receive or store payment card numbers; Apple processes payments.</li>
-        <li><strong>Pseudonymous identifiers</strong> — an Adapty profile ID linked to analytics and crash reports, and a device-local install identifier used for AI quota and gateway access. These help us understand product usage and enforce fair-use limits.</li>
+        <li><strong>Pseudonymous identifiers</strong> — an Adapty profile ID linked to analytics and crash reports. If you allow cloud AI, we use a separate pseudonymous identifier derived from your App Store download record to enforce fair-use limits.</li>
         <li><strong>App configuration</strong> — Firebase Remote Config delivers non-personal feature flags and limits (for example, free-tier AI allowance).</li>
       </ul>
-      <h3>iCloud Drive sync (optional)</h3>
-      <p>If you enable iCloud Drive sync, your lists are stored as markdown files in your Apple iCloud Drive account under your control. Apple processes that data under Apple&apos;s privacy policy.</p>
+      <h3>iCloud and attachments</h3>
+      <p>If you enable iCloud Drive mirroring, supported lists are exported as Markdown files to your Apple iCloud Drive account. Shared lists use Apple CloudKit and their checklist data is available to the participants you invite. Photos added as task attachments are stored in the app’s local files and are not included in the Markdown mirror. Apple handles iCloud data under its privacy policy.</p>
       <h3>Website (tidytick.app)</h3>
+      <p>We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.</p>
+      <p>We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.</p>
       <p>Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.</p>
       <h3>Server-side AI gateway</h3>
-      <p>When cloud AI is used, our gateway receives your prompt, pipeline stage metadata, install identifier, and optional Adapty profile ID to enforce quotas and premium access. Prompts are forwarded to our AI model provider (currently OpenAI) to fulfill your request. Responses may be held in short-lived in-memory cache (typically up to 30 minutes) to reduce duplicate processing; we do not use prompts to train our own models. The gateway may log pseudonymous usage counts and technical events without storing full prompt text in persistent logs.</p>
+      <p>If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. TidyTick uses a signed App Store download record to check access without creating an account. Our Cloudflare gateway checks subscription status with Apple and stores a derived identifier and usage counters to apply quotas and prevent abuse. Daily counters expire after the day ends. We retain the free-generation counter to enforce the lifetime allowance. The gateway does not retain prompts or the signed download record. You can turn off cloud AI in TidyTick Settings.</p>
 
       <h2>How we use information</h2>
       <ul>
@@ -115,14 +121,15 @@
       </ul>
 
       <h2>AI transparency</h2>
-      <p>AI outputs are generated suggestions, not professional advice. When cloud AI is used, content you submit is processed by automated systems to produce checklist drafts. You can edit or discard results. Do not submit sensitive personal information (government IDs, financial account numbers, medical records, passwords) in prompts.</p>
+      <p>AI outputs are generated suggestions, not professional advice. If cloud AI is enabled and used, content you submit is processed by automated systems to produce checklist drafts. You can edit or discard results. Do not submit sensitive personal information (government IDs, financial account numbers, medical records, passwords) in prompts.</p>
 
       <h2>Third-party service providers</h2>
       <ul>
         <li><strong>Google Firebase</strong> — Analytics, Crashlytics, Remote Config (<a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Google Firebase Privacy</a>)</li>
         <li><strong>Adapty</strong> — subscription management (<a href="https://adapty.io/privacy-policy/" rel="noopener noreferrer">Adapty Privacy Policy</a>)</li>
-        <li><strong>OpenAI</strong> — cloud AI inference when on-device AI is unavailable (<a href="https://openai.com/policies/privacy-policy" rel="noopener noreferrer">OpenAI Privacy Policy</a>)</li>
+        <li><strong>OpenAI</strong> — cloud AI inference when a request is routed to OpenAI (<a href="https://openai.com/policies/privacy-policy" rel="noopener noreferrer">OpenAI Privacy Policy</a>)</li>
         <li><strong>Apple</strong> — App Store, In-App Purchase, iCloud Drive, on-device intelligence, push notification delivery where enabled</li>
+        <li><strong>Cloudflare</strong> — website hosting and Web Analytics (<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare Privacy Policy</a>)</li>
         <li><strong>Google Analytics</strong> — website analytics when enabled (<a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>)</li>
       </ul>
       <p>Providers process data under their own terms and only as needed to deliver their services to us.</p>
@@ -165,7 +172,7 @@
 
       <h2>Your choices</h2>
       <ul>
-        <li><strong>Analytics</strong> — on Apple platforms you can limit Apple Analytics &amp; Improvements in Settings → Privacy &amp; Security → Analytics &amp; Improvements. Firebase Analytics in the app is used for product improvement, not cross-app advertising.</li>
+        <li><strong>Analytics</strong> — Firebase Analytics in the app measures product usage. Contact us if you would like to exercise an applicable right to object to or restrict processing.</li>
         <li><strong>Subscriptions</strong> — manage or cancel in Settings → Apple ID → Subscriptions (iOS/iPadOS) or System Settings → Apple ID → Media &amp; Purchases → Subscriptions (macOS).</li>
         <li><strong>iCloud Drive</strong> — enable or disable in TidyTick settings and Apple iCloud settings.</li>
         <li><strong>AI</strong> — you choose when to use AI features; manual list creation does not send prompts to cloud providers.</li>
@@ -190,9 +197,6 @@
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="pricing">Pricing</a>
         <a href="/privacy/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="privacy">Privacy</a>
         <a href="/terms/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="terms">Terms</a>
-        <a href="/llms.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_txt">LLMs</a>
-        <a href="/llms-full.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_full_txt">LLMs Full</a>
-        <a href="/sitemap.xml" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="sitemap">Sitemap</a>
       </nav>
       <p class="copyright">Copyright <span id="current-year"></span> TidyTick</p>
     </div>

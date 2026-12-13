@@ -16,20 +16,22 @@ Open `http://127.0.0.1:8080/`. Do not open `index.html` directly; root-relative 
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
+node --test tests/site.test.cjs
 ```
 
-## Deploy (Netlify)
+## Deploy (Cloudflare Workers)
 
-See [docs/WEBSITE_LAUNCH_PLAN.md](docs/WEBSITE_LAUNCH_PLAN.md) for domain, DNS, and go-live checklist.
+Run the Python and Node tests, then publish the static assets.
 
-1. Connect this repository to Netlify.
-2. Let `netlify.toml` control build settings (`publish = "."`).
-3. Clear conflicting **Base directory** / **Publish directory** overrides in the Netlify UI.
-4. After deploy:
+```bash
+python3 -m unittest discover -s tests
+node --test tests/site.test.cjs
+python3 scripts/build-static-site.py
+npx wrangler deploy
+./scripts/verify-website-deploy.sh --release dist
+```
 
-   ```bash
-   ./scripts/verify-website-deploy.sh https://tidytick.app
-   ```
+See [the launch plan](docs/WEBSITE_LAUNCH_PLAN.md) for DNS and release checks.
 
 ## Key files
 
@@ -37,9 +39,17 @@ See [docs/WEBSITE_LAUNCH_PLAN.md](docs/WEBSITE_LAUNCH_PLAN.md) for domain, DNS, 
 |------|---------|
 | `index.html` | Main marketing page |
 | `pricing/`, `support/`, `privacy/`, `terms/` | Product and legal pages |
-| `site.js`, `analytics-config.js`, `app-store-config.js` | Runtime and launch config |
+| `site.js`, `analytics-config.js` | Site behavior and optional browser tracking |
+| `app-store-config.js` | App Store release URLs read by the static build |
 | `agent-facts.json`, `llms.txt` | AI crawler context |
 | `ANALYTICS_EVENTS.md` | Website event catalog |
 | `tests/test_static_site.py` | Static validation tests |
 
 Example config: `analytics-config.example.js`, `app-store-config.example.js`.
+
+## App Store links
+
+The iPhone and iPad CTA uses `/r/app-store/ios/`. The Mac CTA uses `/r/app-store/mac/`.
+Set each official Apple product URL in `app-store-config.js` when its listing is live, then rebuild and deploy.
+An empty value serves that platform’s release notice. A configured value generates a server-side `302` rule.
+The build generates `dist/_redirects` from the configured product URLs. The www redirect runs on a separate Worker.

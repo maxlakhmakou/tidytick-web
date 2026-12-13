@@ -11,16 +11,18 @@
   <meta property="og:title" content="Pricing — TidyTick Premium">
   <meta property="og:description" content="TidyTick free vs Premium: unlimited AI, full templates, bulk export. Subscriptions via Apple In-App Purchase.">
   <meta property="og:url" content="https://tidytick.app/pricing/">
-  <meta property="og:image" content="https://tidytick.app/og-image.svg">
+  <meta property="og:image" content="https://tidytick.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TidyTick checklist app on iPhone">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pricing — TidyTick Premium">
   <meta name="twitter:description" content="Compare TidyTick free and Premium plans for AI checklists on iPhone, iPad, and Mac.">
-  <meta name="twitter:image" content="https://tidytick.app/og-image.svg">
+  <meta name="twitter:image" content="https://tidytick.app/og-image.png">
   <link rel="icon" href="/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/analytics-config.js"></script>
-  <script src="/app-store-config.js"></script>
+  <script defer src="/analytics-config.js"></script>
   <script defer src="/site.js"></script>
 </head>
 <body data-page-name="pricing">
@@ -41,16 +43,18 @@
         <a href="/#faq" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="faq">FAQ</a>
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="pricing">Pricing</a>
         <a href="/support/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="support">Support</a>
-        <a class="button button-small mobile-only-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store_mobile">Get on App Store</a>
       </nav>
-      <a class="button button-small site-header-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store">Get on App Store</a>
+      <div class="store-links site-header-cta" role="group" aria-label="App Store downloads">
+        <a class="button button-small" href="/r/app-store/ios/" aria-label="App Store for iPhone and iPad" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="ios">iPhone &amp; iPad</a>
+        <a class="button button-small button-ghost" href="/r/app-store/mac/" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="mac">Mac App Store</a>
+      </div>
     </div>
   </header>
   <main id="main" class="section">
     <div class="container">
       <header class="section-header section-header-center">
         <h1>Simple pricing</h1>
-        <p class="section-intro">Start free. Upgrade when AI and templates become part of your routine. Prices are shown in the app before purchase and may vary by region.</p>
+        <p class="section-intro">See what’s included in Free and Premium. When subscriptions are available, Apple shows your local price and any eligible offer before you confirm.</p>
       </header>
       <div class="card-grid card-grid-2">
         <article class="card">
@@ -58,25 +62,23 @@
           <p class="price-display">$0</p>
           <ul>
             <li>Unlimited manual lists</li>
-            <li>Limited AI checklist generations (3 per month)</li>
+            <li>A one-time free allowance for AI checklist generation on supported devices</li>
             <li>Basic templates</li>
             <li>Widgets and Live Activities</li>
-            <li>iCloud Drive markdown sync</li>
+            <li>Optional iCloud Drive Markdown mirroring</li>
             <li>All accent colors</li>
           </ul>
-          <a class="button button-ghost" data-app-store-link href="#">Get on App Store</a>
         </article>
         <article class="card">
           <h2>Premium</h2>
           <p class="price-display">Monthly or annual</p>
           <ul>
-            <li><strong>Unlimited AI</strong> checklist generation</li>
+            <li><strong>AI generation without the free-plan limit</strong> on supported devices</li>
             <li><strong>Full template library</strong></li>
             <li><strong>Export all lists</strong> at once</li>
             <li>Everything in Free</li>
           </ul>
           <p class="muted">Subscriptions renew automatically. Cancel anytime in Apple Settings → Subscriptions.</p>
-          <a class="button" data-app-store-link href="#">Upgrade in the app</a>
         </article>
       </div>
       <section class="container container-narrow legal-prose subscription-disclosure" aria-labelledby="subscription-disclosure-heading">
@@ -90,7 +92,7 @@
           <li>Any free trial or introductory offer, if available, converts to a paid subscription when the offer ends unless you cancel before then. Offer eligibility is shown at purchase time.</li>
           <li>Refunds are handled by Apple under Apple Media Services terms; contact Apple Support for billing disputes.</li>
         </ul>
-        <p>Where offered, a one-time lifetime purchase does not renew. Restore purchases in the app with the same Apple ID used to buy Premium.</p>
+        <p>Restore purchases in the app with the Apple Account used to buy Premium.</p>
         <p>See <a href="/terms/">Terms of Use</a> (including <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">Apple Standard EULA</a>) and <a href="/privacy/">Privacy Policy</a>.</p>
       </section>
       <p class="section-intro section-intro-center">Purchases are processed by Apple.</p>
@@ -107,9 +109,6 @@
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="pricing">Pricing</a>
         <a href="/privacy/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="privacy">Privacy</a>
         <a href="/terms/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="terms">Terms</a>
-        <a href="/llms.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_txt">LLMs</a>
-        <a href="/llms-full.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_full_txt">LLMs Full</a>
-        <a href="/sitemap.xml" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="sitemap">Sitemap</a>
       </nav>
       <p class="copyright">Copyright <span id="current-year"></span> TidyTick</p>
     </div>

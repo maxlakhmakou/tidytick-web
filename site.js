@@ -1,44 +1,11 @@
 (function () {
-  function isMacVisitor() {
-    const ua = navigator.userAgent || "";
-    const platform = navigator.platform || "";
-    if (/iPhone|iPad|iPod/.test(ua)) {
-      return false;
+  if (window.location.pathname === "/r/app-store/") {
+    const platform = new URLSearchParams(window.location.search).get("platform");
+    if (platform === "ios" || platform === "mac") {
+      window.location.replace("/r/app-store/" + platform + "/");
+      return;
     }
-    return /Mac|macOS/.test(platform) || /Macintosh/.test(ua);
   }
-
-  function resolveAppStoreURL(platformHint) {
-    const hint = (platformHint || "").toLowerCase();
-    const iosUrl =
-      (typeof window.TIDYTICK_APP_STORE_PRODUCT_URL === "string" &&
-        window.TIDYTICK_APP_STORE_PRODUCT_URL.trim()) ||
-      "";
-    const macUrl =
-      (typeof window.TIDYTICK_APP_STORE_MAC_URL === "string" &&
-        window.TIDYTICK_APP_STORE_MAC_URL.trim()) ||
-      "";
-
-    if (hint === "mac" && macUrl) {
-      return macUrl;
-    }
-    if (hint === "ios" && iosUrl) {
-      return iosUrl;
-    }
-    if ((hint === "mac" || (hint !== "ios" && isMacVisitor())) && macUrl) {
-      return macUrl;
-    }
-    if (iosUrl) {
-      return iosUrl;
-    }
-    const fallback = window.TIDYTICK_APP_STORE_SEARCH_URL;
-    if (typeof fallback === "string" && fallback.trim().length > 0) {
-      return fallback.trim();
-    }
-    return "https://apps.apple.com/us/search?term=TidyTick";
-  }
-
-  window.tidytickResolveAppStoreURL = resolveAppStoreURL;
 
   (function initGA4() {
     const measurementId = window.TIDYTICK_GA4_ID;
@@ -59,18 +26,6 @@
     window.gtag("config", measurementId, { send_page_view: false });
   })();
 
-  document.querySelectorAll("[data-app-store-link]").forEach(function (node) {
-    if (node instanceof HTMLAnchorElement) {
-      const platformHint = node.dataset.appStorePlatform || "";
-      const url = resolveAppStoreURL(platformHint);
-      node.href = url;
-      node.rel = "noopener noreferrer";
-      if (/^https?:\/\//.test(url)) {
-        node.target = "_blank";
-      }
-    }
-  });
-
   function initMobileNav() {
     const header = document.querySelector(".site-header");
     const toggle = document.querySelector(".nav-toggle");
@@ -78,6 +33,8 @@
     if (!(header instanceof HTMLElement) || !(toggle instanceof HTMLButtonElement) || !(nav instanceof HTMLElement)) {
       return;
     }
+
+    header.classList.add("has-nav-toggle");
 
     function setNavOpen(open) {
       header.classList.toggle("is-nav-open", open);
@@ -97,8 +54,9 @@
     });
 
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && header.classList.contains("is-nav-open")) {
         setNavOpen(false);
+        toggle.focus();
       }
     });
 

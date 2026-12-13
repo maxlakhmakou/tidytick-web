@@ -11,16 +11,18 @@
   <meta property="og:title" content="Terms of Use — TidyTick">
   <meta property="og:description" content="Terms of Use for TidyTick subscriptions, AI features, and Apple-platform apps.">
   <meta property="og:url" content="https://tidytick.app/terms/">
-  <meta property="og:image" content="https://tidytick.app/og-image.svg">
+  <meta property="og:image" content="https://tidytick.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TidyTick checklist app on iPhone">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Terms of Use — TidyTick">
   <meta name="twitter:description" content="Terms of Use for TidyTick subscriptions, AI features, and Apple-platform apps.">
-  <meta name="twitter:image" content="https://tidytick.app/og-image.svg">
+  <meta name="twitter:image" content="https://tidytick.app/og-image.png">
   <link rel="icon" href="/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/analytics-config.js"></script>
-  <script src="/app-store-config.js"></script>
+  <script defer src="/analytics-config.js"></script>
   <script defer src="/site.js"></script>
 </head>
 <body data-page-name="terms">
@@ -41,9 +43,11 @@
         <a href="/#faq" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="faq">FAQ</a>
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="pricing">Pricing</a>
         <a href="/support/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="support">Support</a>
-        <a class="button button-small mobile-only-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store_mobile">Get on App Store</a>
       </nav>
-      <a class="button button-small site-header-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store">Get on App Store</a>
+      <div class="store-links site-header-cta" role="group" aria-label="App Store downloads">
+        <a class="button button-small" href="/r/app-store/ios/" aria-label="App Store for iPhone and iPad" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="ios">iPhone &amp; iPad</a>
+        <a class="button button-small button-ghost" href="/r/app-store/mac/" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="mac">Mac App Store</a>
+      </div>
     </div>
   </header>
   <main id="main" class="section">
@@ -146,9 +150,6 @@
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="pricing">Pricing</a>
         <a href="/privacy/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="privacy">Privacy</a>
         <a href="/terms/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="terms">Terms</a>
-        <a href="/llms.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_txt">LLMs</a>
-        <a href="/llms-full.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_full_txt">LLMs Full</a>
-        <a href="/sitemap.xml" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="sitemap">Sitemap</a>
       </nav>
       <p class="copyright">Copyright <span id="current-year"></span> TidyTick</p>
     </div>

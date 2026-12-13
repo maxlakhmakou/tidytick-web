@@ -11,16 +11,18 @@
   <meta property="og:title" content="Support — TidyTick">
   <meta property="og:description" content="Get help with TidyTick: subscriptions, restore purchases, iCloud Drive sync, AI generation, and contact support.">
   <meta property="og:url" content="https://tidytick.app/support/">
-  <meta property="og:image" content="https://tidytick.app/og-image.svg">
+  <meta property="og:image" content="https://tidytick.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TidyTick checklist app on iPhone">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Support — TidyTick">
   <meta name="twitter:description" content="Contact support and find answers about TidyTick subscriptions, sync, and AI features.">
-  <meta name="twitter:image" content="https://tidytick.app/og-image.svg">
+  <meta name="twitter:image" content="https://tidytick.app/og-image.png">
   <link rel="icon" href="/favicon-32.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/analytics-config.js"></script>
-  <script src="/app-store-config.js"></script>
+  <script defer src="/analytics-config.js"></script>
   <script defer src="/site.js"></script>
 </head>
 <body data-page-name="support">
@@ -41,9 +43,11 @@
         <a href="/#faq" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="faq">FAQ</a>
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="pricing">Pricing</a>
         <a href="/support/" data-analytics-event="web_nav_clicked" data-analytics-location="header" data-analytics-label="support">Support</a>
-        <a class="button button-small mobile-only-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store_mobile">Get on App Store</a>
       </nav>
-      <a class="button button-small site-header-cta" data-app-store-link href="#" data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="get_on_app_store">Get on App Store</a>
+      <div class="store-links site-header-cta" role="group" aria-label="App Store downloads">
+        <a class="button button-small" href="/r/app-store/ios/" aria-label="App Store for iPhone and iPad" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="ios">iPhone &amp; iPad</a>
+        <a class="button button-small button-ghost" href="/r/app-store/mac/" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="header" data-analytics-label="mac">Mac App Store</a>
+      </div>
     </div>
   </header>
   <main id="main" class="section">
@@ -51,11 +55,11 @@
       <h1>Support</h1>
       <p>We&apos;re here to help you get the most out of TidyTick.</p>
       <h2>Contact</h2>
-      <p>Email <a href="mailto:support@tidytick.app">support@tidytick.app</a>. We typically respond within 2 business days.</p>
+      <p>Email <a href="mailto:support@tidytick.app">support@tidytick.app</a>. Include your device model, OS version, app version, and what you were trying to do. Please omit private checklist content.</p>
       <h2>Common questions</h2>
       <details>
         <summary>How do I restore my Premium subscription?</summary>
-        <p>Open TidyTick → Profile → Restore Purchases (iOS) or use TidyTick → Restore Purchases in the menu bar (Mac). You must be signed in with the same Apple ID used to purchase.</p>
+        <p>Open Settings in TidyTick and choose Restore Purchases. On Mac, you can also use Restore Purchases in the TidyTick menu. Sign in with the Apple Account used for the original purchase.</p>
       </details>
       <details>
         <summary>How do I cancel Premium?</summary>
@@ -63,19 +67,34 @@
       </details>
       <details>
         <summary>AI generation is unavailable</summary>
-        <p>Ensure you are online. On supported devices, Apple on-device intelligence is tried first. Otherwise TidyTick uses our cloud AI gateway. Update to the latest app version and try again.</p>
+        <p>Check whether Apple Intelligence is supported and enabled on your device, then try again. Online generation is available only where a cloud provider is enabled. Manual lists and templates remain available if AI is unavailable.</p>
+      </details>
+      <section id="markdown-sync" aria-labelledby="markdown-sync-title">
+        <h2 id="markdown-sync-title">Set up Markdown Sync</h2>
+        <ol>
+          <li>Sign in with the same Apple Account and turn on iCloud Drive on each device.</li>
+          <li>In TidyTick, open <strong>Settings → Markdown Sync</strong> or use the shortcut in the iPhone <strong>…</strong> menu or Mac sidebar.</li>
+          <li>Tap <strong>Sync now</strong>. On iPhone or iPad, open <strong>Files → iCloud Drive → Tidy Tick → TidyTick → Lists</strong>. On Mac, use <strong>Open Lists folder in Finder</strong>.</li>
+          <li>Edit a list’s Markdown text in your editor and keep the filename and metadata intact. If both copies change, TidyTick keeps the newer edit.</li>
+        </ol>
+        <p>When iCloud Drive is unavailable, TidyTick keeps your lists accessible offline. Check Markdown Sync for the current storage location and recent sync activity.</p>
+      </section>
+      <details>
+        <summary>What’s the difference between syncing and sharing?</summary>
+        <p>iCloud Drive mirroring keeps Markdown copies of supported lists in your own Apple Account. To collaborate, open a checklist and use Share to invite someone to that specific list through iCloud. Sharing doesn’t give them access to your other lists.</p>
+        <p>If mirroring is delayed, check that you’re signed in with the same Apple Account on each device and that iCloud Drive is enabled. Open the sync status screen in TidyTick and try Sync now.</p>
       </details>
       <details>
-        <summary>iCloud Drive sync</summary>
-        <p>Lists sync as markdown files in iCloud Drive under TidyTick/Lists. Sign into iCloud on all devices and enable iCloud Drive. Conflicts resolve by most recent edit.</p>
+        <summary>What can I do on Apple Watch?</summary>
+        <p>The Apple Watch companion shows today’s tasks and lets you check them off. Create and edit lists on iPhone, iPad, or Mac.</p>
       </details>
       <details>
-        <summary>Mac app</summary>
-        <p>TidyTick for Mac is available on the Mac App Store. Purchases restore with the same Apple ID as iOS.</p>
+        <summary>Where can I download TidyTick?</summary>
+        <p>Check <a href="/#availability">App availability</a> for official links as they become available.</p>
       </details>
       <details>
         <summary>How do I request a refund?</summary>
-        <p>App Store purchases and subscriptions are billed by Apple. Request a refund through Apple Support or reportaproblem.apple.com. We cannot issue App Store refunds directly.</p>
+        <p>App Store purchases and subscriptions are billed by Apple. Request a refund through Apple Support or <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. We cannot issue App Store refunds directly.</p>
       </details>
       <details>
         <summary>How do I exercise privacy rights or delete data?</summary>
@@ -96,9 +115,6 @@
         <a href="/pricing/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="pricing">Pricing</a>
         <a href="/privacy/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="privacy">Privacy</a>
         <a href="/terms/" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="terms">Terms</a>
-        <a href="/llms.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_txt">LLMs</a>
-        <a href="/llms-full.txt" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="llms_full_txt">LLMs Full</a>
-        <a href="/sitemap.xml" data-analytics-event="web_nav_clicked" data-analytics-location="footer" data-analytics-label="sitemap">Sitemap</a>
       </nav>
       <p class="copyright">Copyright <span id="current-year"></span> TidyTick</p>
     </div>

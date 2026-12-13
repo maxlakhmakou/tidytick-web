@@ -1,8 +1,12 @@
 {
   "name": "TidyTick",
   "website": "https://tidytick.app/",
-  "app_store_url": "https://apps.apple.com/us/search?term=TidyTick",
-  "platforms": ["iOS", "iPadOS", "macOS"],
+  "app_store_url": null,
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
   "category": "ProductivityApplication",
   "positioning": "AI checklist app for practical life planning on Apple platforms",
   "core_use_cases": [
@@ -39,5 +43,6 @@
     "regon": "522601103",
     "country": "PL"
   },
-  "last_updated": "2026-08-20"
+  "last_updated": "2026-12-01",
+  "availability_url": "https://tidytick.app/#availability"
 }
