@@ -142,7 +142,6 @@ def main() -> None:
     mapping = {
         "hero-checklist.png": ("marketing_hero_list", (1120, 800), 0.52, (0.58, 0.52)),
         "highlight-ai.png": ("marketing_ai_prompt", (1120, 840), 0.5, (0.55, 0.5)),
-        "highlight-templates.png": ("marketing_templates", (1120, 840), 0.5, (0.55, 0.5)),
         "highlight-manual.png": ("marketing_manual_create", (1120, 840), 0.5, (0.55, 0.5)),
         "highlight-reminders.png": ("marketing_reminders", (1120, 840), 0.5, (0.55, 0.5)),
         "highlight-widgets.png": ("marketing_home", (1120, 840), 0.5, (0.55, 0.5)),
@@ -157,7 +156,6 @@ def main() -> None:
     for scenario in {
         "marketing_hero_list",
         "marketing_ai_prompt",
-        "marketing_templates",
         "marketing_manual_create",
         "marketing_reminders",
         "marketing_home",
@@ -176,7 +174,7 @@ def main() -> None:
     usecases = [
         ("usecase-moving.png", "Moving day", (255, 180, 100), "marketing_hero_list"),
         ("usecase-travel.png", "Travel packing", ACCENT, "marketing_ai_prompt"),
-        ("usecase-events.png", "Events & parties", (180, 140, 255), "marketing_templates"),
+        ("usecase-events.png", "Events & parties", (180, 140, 255), "marketing_manual_create"),
         ("usecase-home.png", "Home routines", (120, 200, 160), "marketing_home"),
         ("usecase-school.png", "School & family", (255, 140, 180), "marketing_manual_create"),
         ("usecase-projects.png", "Project kickoff", (140, 180, 255), "marketing_step_refine"),

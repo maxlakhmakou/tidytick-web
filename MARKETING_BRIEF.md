@@ -6,7 +6,7 @@ Based on internal product docs in this repo, TidyTick is positioned as:
 
 - An iOS checklist app focused on practical life scenarios
 - Strongest differentiator: AI checklist generation from natural-language prompts
-- Supporting strengths: templates, manual editing, reminders, widgets, Live Activities
+- Supporting strengths: reusable lists, manual editing, reminders, widgets, Live Activities
 - Strategic position: "event and scenario checklist builder," not a full enterprise task manager
 
 Recommended homepage message:

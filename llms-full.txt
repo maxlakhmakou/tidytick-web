@@ -10,7 +10,7 @@ TidyTick is an AI checklist app for practical life planning on Apple platforms.
 - Platforms: iOS, iPadOS, macOS
 - Category: checklist productivity
 - Main workflow: prompt -> generated checklist -> manual edits -> reminders -> completion tracking
-- Non-AI workflow: manual list creation and template-based list creation
+- Non-AI workflow: manual list creation and reusable checklists
 - Sync: optional iCloud Drive markdown sync
 
 ## Common user scenarios
