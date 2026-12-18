@@ -123,10 +123,29 @@ if [[ -n "$BUILD_DIR" ]]; then
       /_headers|/_redirects) continue ;;
       */index.html) path="${path%index.html}" ;;
     esac
-    if [[ "$path" == /r/app-store/ios/ || "$path" == /r/app-store/mac/ ]]; then
+    if [[ "$path" == */r/app-store/ios/ || "$path" == */r/app-store/mac/ ]]; then
       if awk -v path="$path" '$1 == path { found=1 } END { exit !found }' "$BUILD_DIR/_redirects"; then
         continue
       fi
+    fi
+    if [[ "$path" == */ai-languages/ ]]; then
+      # Cloudflare updates the language grid and verification date independently.
+      if curl -fsS --max-time 12 "$BASE$path" | python3 -c '
+from bs4 import BeautifulSoup
+import sys
+a, b = [BeautifulSoup(src, "html.parser") for src in (sys.stdin.read(), open(sys.argv[1]).read())]
+if len(a.select(".language-grid li")) < 10:
+    sys.exit(1)
+for page in (a, b):
+    for el in page.select(".language-grid, .source-status, .source-stale"):
+        el.decompose()
+sys.exit(a.main.get_text(strip=True) != b.main.get_text(strip=True) or a.title != b.title or a.html["lang"] != b.html["lang"])' "$file"; then
+        printf '  OK  %s\n' "$path"
+      else
+        failures=$((failures + 1))
+        printf '  FAIL %s (language guide mismatch)\n' "$path"
+      fi
+      continue
     fi
     if [[ "$file" == *.html ]]; then
       # Automatic Analytics injection adds a beacon tag to the published HTML.

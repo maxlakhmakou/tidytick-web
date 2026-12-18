@@ -1,8 +1,8 @@
 (function () {
-  if (window.location.pathname === "/r/app-store/") {
+  if (/^\/(?:[a-z-]+\/)?r\/app-store\/$/.test(window.location.pathname)) {
     const platform = new URLSearchParams(window.location.search).get("platform");
     if (platform === "ios" || platform === "mac") {
-      window.location.replace("/r/app-store/" + platform + "/");
+      window.location.replace(window.location.pathname + platform + "/");
       return;
     }
   }
@@ -34,13 +34,14 @@
       return;
     }
 
+    const openLabel = toggle.getAttribute("aria-label");
     header.classList.add("has-nav-toggle");
 
     function setNavOpen(open) {
       header.classList.toggle("is-nav-open", open);
       document.body.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      toggle.setAttribute("aria-label", open ? toggle.getAttribute("data-close") : openLabel);
     }
 
     toggle.addEventListener("click", function () {
@@ -246,4 +247,58 @@
   attachClickTracking();
   attachFaqTracking();
   attachScrollDepthTracking();
+})();
+
+(function () {
+  const menu = document.querySelector(".locale-menu");
+  if (!menu) return;
+  const links = Array.from(menu.querySelectorAll("a[hreflang]"));
+  const prompt = document.querySelector(".locale-suggestion");
+  const key = "tidytick.language";
+  function remember(value) {
+    try { window.localStorage.setItem(key, value); } catch { /* Private browsing */ }
+  }
+  function lookup(tag) {
+    const code = tag.toLowerCase();
+    const exact = links.find(a => a.hreflang.toLowerCase() === code);
+    if (exact) return exact;
+    if (/^zh-(tw|hk|mo|hant)\b/.test(code)) return;
+    if (/^zh\b/.test(code)) return links.find(a => a.hreflang === "zh-Hans");
+    return links.find(a => a.hreflang === code.split("-")[0]);
+  }
+  links.forEach(a => a.addEventListener("click", () => remember(a.hreflang)));
+  document.addEventListener("click", e => {
+    if (!menu.contains(e.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+  const current = document.documentElement.lang;
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  const target = requested && lookup(requested);
+  if (target && target.hreflang !== current) {
+    const url = new URL(window.location.href);
+    url.pathname = new URL(target.href).pathname;
+    url.searchParams.delete("lang");
+    window.location.replace(url.href);
+    return;
+  }
+  if (target || !prompt || current !== "en") return;
+  let saved;
+  try { saved = window.localStorage.getItem(key); } catch { /* No preference */ }
+  const link = saved ? lookup(saved) : (navigator.languages || [navigator.language]).map(lookup).find(Boolean);
+  if (!link || link.hreflang === "en") return;
+  const suggestion = prompt.querySelector("a");
+  suggestion.href = link.href;
+  suggestion.lang = link.hreflang;
+  suggestion.textContent = link.textContent + " →";
+  suggestion.addEventListener("click", () => remember(link.hreflang));
+  prompt.querySelector("button").addEventListener("click", () => {
+    prompt.hidden = true;
+    remember("en");
+  });
+  prompt.hidden = false;
 })();

@@ -1,7 +1,43 @@
 {
   "name": "tidytick",
   "compatibility_date": "2026-12-02",
+  "main": "ai-languages/index.mjs",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/ai-languages",
+      "/ai-languages/",
+      "/ru/ai-languages",
+      "/ru/ai-languages/",
+      "/de/ai-languages",
+      "/de/ai-languages/",
+      "/es/ai-languages",
+      "/es/ai-languages/",
+      "/fr/ai-languages",
+      "/fr/ai-languages/",
+      "/it/ai-languages",
+      "/it/ai-languages/",
+      "/pl/ai-languages",
+      "/pl/ai-languages/",
+      "/pt/ai-languages",
+      "/pt/ai-languages/",
+      "/pt-br/ai-languages",
+      "/pt-br/ai-languages/",
+      "/uk/ai-languages",
+      "/uk/ai-languages/",
+      "/zh-hans/ai-languages",
+      "/zh-hans/ai-languages/",
+      "/ja/ai-languages",
+      "/ja/ai-languages/",
+      "/ko/ai-languages",
+      "/ko/ai-languages/",
+      "/ar/ai-languages",
+      "/ar/ai-languages/",
+      "/tr/ai-languages",
+      "/tr/ai-languages/",
+      "/hi/ai-languages",
+      "/hi/ai-languages/"
+    ]
   }
 }
