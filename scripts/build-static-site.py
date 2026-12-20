@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import json
 import re
 from pathlib import Path
 from shutil import copy2, rmtree
@@ -11,14 +12,11 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLISH = ROOT / "dist"
-PAGES = ("index.html", "pricing/index.html", "privacy/index.html",
-         "support/index.html", "terms/index.html", "r/app-store/index.html",
-         "r/app-store/ios/index.html", "r/app-store/mac/index.html")
 PUBLIC_FILES = (
-    *PAGES,
-    "_headers", "styles.css", "site.js", "analytics-config.js",
+
+    "_headers", "styles.css", "site.js", "packing.js", "analytics-config.js",
     "favicon-32.png", "apple-touch-icon.png", "og-image.png",
-    "sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "agent-facts.json",
+    "robots.txt", "llms.txt", "llms-full.txt", "agent-facts.json",
     "images/app-icon-128.png", "images/app-icon-256.png", "images/app-icon-512.png",
     "favicon.svg", "apple-touch-icon.svg", "og-image.svg",
 )
@@ -49,10 +47,11 @@ def store_redirects(config):
         yield f"/r/app-store/{platform}/ {url} 302"
 
 
-def build(destination):
+def build(destination, preview=False):
+    from localize import generate
     versions = {
         file: hashlib.sha256((ROOT / file).read_bytes()).hexdigest()[:12]
-        for file in ("styles.css", "site.js", "favicon.svg", "favicon-32.png",
+        for file in ("styles.css", "site.js", "packing.js", "favicon.svg", "favicon-32.png",
                      "apple-touch-icon.png", "images/app-icon-128.png")
     }
     files = [ROOT / path for path in PUBLIC_FILES]
@@ -60,14 +59,19 @@ def build(destination):
     for path in files:
         target = destination / path.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
-        if path.suffix == ".html":
-            html = path.read_text(encoding="utf-8")
-            for file, version in versions.items():
-                html = html.replace(f'"/{file}"', f'"/{file}?v={version}"')
-            target.write_text(html, encoding="utf-8")
-        else:
-            copy2(path, target)
+        copy2(path, target)
     rules = list(store_redirects((ROOT / "app-store-config.js").read_text()))
+    if rules:
+        urls = {r.split()[0].split("/")[3]: r.split()[1] for r in rules}
+        facts = destination / "agent-facts.json"
+        data = json.loads(facts.read_text())
+        data.update(app_store_url=urls.get("ios"), mac_app_store_url=urls.get("mac"),
+                    availability="Available for " + ", ".join("iPhone and iPad" if key == "ios" else "Mac" for key in urls))
+        facts.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        for filename in ("llms.txt", "llms-full.txt"):
+            path = destination / filename
+            path.write_text(path.read_text().replace("The App Store listings are not live yet.", data["availability"] + "."))
+    rules += list(generate(destination, versions, rules, preview))
     (destination / "_redirects").write_text(
         "\n".join(rules) + "\n"
     )
@@ -76,8 +80,12 @@ def build(destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
-    if output := parser.parse_args().output:
-        build(output)
+    parser.add_argument("--preview-legal", action="store_true")
+    args = parser.parse_args()
+    if args.output:
+        build(args.output, args.preview_legal)
+    elif args.preview_legal:
+        parser.error("Use a separate --output for legal previews")
     else:
         if PUBLISH.exists():
             rmtree(PUBLISH)

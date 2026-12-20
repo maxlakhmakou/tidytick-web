@@ -45,3 +45,37 @@ placement (`header`, `hero`, `bottom`, `store_picker`, or `prelaunch`) for confi
 3. Expand/collapse FAQ entries.
 4. Scroll down to at least 90%.
 5. Verify console contains `[tidytick-analytics]` logs for each event.
+
+## Aggregate traffic report
+
+Run `node scripts/traffic.mjs 72` from the web repository with Node 20 or later.
+The optional argument is the trailing number of hours (1–168, default 24).
+Use a Cloudflare token with account analytics read access in
+`CLOUDFLARE_API_TOKEN` and set `CLOUDFLARE_ACCOUNT_ID`, or use an existing
+Wrangler login for a single account. Set `WRANGLER_BIN` to the Wrangler
+executable if it is outside PATH. Keep credentials out of Git and shell history.
+
+* `pageLoads`, `visits` and `loadsByReferrer` come from Cloudflare RUM.
+  The source describes the referrer of a page load. Internal navigation changes it.
+  Missing referrers stay unknown. A named referrer does not establish a citation.
+* `storeNoticeLoads` counts browser loads of prelaunch routes, including localized
+  paths. A redirect normally produces no RUM page load on that route.
+* `storeRequests200` and `storeRedirects302` count HTTP GET requests separately
+  across default and localized iOS and Mac routes. They include tests, repeat visits
+  and bots. Check `otherStoreResponses` after releases. Use App Store Connect
+  campaign links and first-time downloads for downstream results.
+* Cloudflare can sample or delay data. A short interval helps avoid grouped row limits.
+  Never divide HTTP requests by RUM visits to calculate conversion.
+
+Cloudflare Web Analytics does not ingest custom browser events. When no other
+sink is configured, CTA placement and FAQ actions can be inspected with debug
+logging only. The FAQ uses the native toggle event to capture its final state once.
+
+## Guide discovery
+
+The aggregate report also groups guide page loads and referrer channels in
+`guideLoads` and `guideLoadsByReferrer`. Repeated views count separately.
+The packing editor has no network or persistent storage API. Labels, checked
+states and copied text must never be event parameters. The copy button uses
+the clipboard only in response to a click. Static list items remain readable
+without JavaScript. No GA4 measurement ID is enabled by this change.

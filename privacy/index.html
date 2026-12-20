@@ -54,7 +54,7 @@
   <main id="main" class="section">
     <article class="container container-narrow legal-prose">
       <h1>Privacy Policy</h1>
-      <p><strong>Last updated:</strong> December 3, 2026</p>
+      <p><strong>Last updated:</strong> December 19, 2026</p>
       <p>TidyTick (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) operates the TidyTick apps for iPhone, iPad, Mac, and Apple Watch, the TidyTick Share Extension, widgets, and the website at tidytick.app. This Privacy Policy explains what personal information we process, why, and the choices you have.</p>
       <p><strong>Summary:</strong> Locally created checklists are stored on your device. If you use iCloud sync or sharing, Apple processes the data needed for those features. We use analytics and crash reporting to improve the app, Adapty to manage subscriptions, and where enabled, cloud AI when you request AI features and the app routes your request to a cloud provider. We do not sell personal information or use cross-app tracking.</p>
 
@@ -83,17 +83,19 @@
         <li><strong>Product interaction</strong> — feature usage events (for example, list created, AI generation started, paywall viewed) via Firebase Analytics.</li>
         <li><strong>Crash and diagnostic data</strong> — crash logs and performance data via Firebase Crashlytics to identify and fix bugs.</li>
         <li><strong>Purchase and entitlement data</strong> — subscription status and purchase history via Adapty and Apple In-App Purchase. We do not receive or store payment card numbers; Apple processes payments.</li>
-        <li><strong>Pseudonymous identifiers</strong> — an Adapty profile ID linked to analytics and crash reports. If you allow cloud AI, we use a separate pseudonymous identifier derived from your App Store download record to enforce fair-use limits.</li>
+        <li><strong>Pseudonymous identifiers</strong> — an Adapty profile ID linked to analytics and crash reports. If you allow cloud AI, we use a separate pseudonymous identifier derived from your CloudKit user identifier for Free or your App Store download record for Premium to enforce fair-use limits.</li>
         <li><strong>App configuration</strong> — Firebase Remote Config delivers non-personal feature flags and limits (for example, free-tier AI allowance).</li>
       </ul>
       <h3>iCloud and attachments</h3>
-      <p>If you enable iCloud Drive mirroring, supported lists are exported as Markdown files to your Apple iCloud Drive account. Shared lists use Apple CloudKit and their checklist data is available to the participants you invite. Photos added as task attachments are stored in the app’s local files and are not included in the Markdown mirror. Apple handles iCloud data under its privacy policy.</p>
+      <p>When sync is enabled, supported lists are saved as Markdown files in iCloud Drive without attachment files. Local attachments stay on your device. Media added using the cloud attachments feature is stored in iCloud. Invited participants can access the shared list and its cloud attachments through Apple CloudKit. Apple handles iCloud data under its privacy policy.</p>
       <h3>Website (tidytick.app)</h3>
       <p>We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.</p>
       <p>We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.</p>
       <p>Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.</p>
       <h3>Server-side AI gateway</h3>
-      <p>If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. TidyTick uses a signed App Store download record to check access without creating an account. Our Cloudflare gateway checks subscription status with Apple and stores a derived identifier and usage counters to apply quotas and prevent abuse. Daily counters expire after the day ends. We retain the free-generation counter to enforce the lifetime allowance. The gateway does not retain prompts or the signed download record. You can turn off cloud AI in TidyTick Settings.</p>
+      <p>If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. You do not need a separate TidyTick account.</p>
+      <p>Free cloud generation requires iCloud. To verify the free allowance, the app writes a one-time challenge digest to the app’s public CloudKit database. That record contains no checklist text or prompt. Our Cloudflare gateway reads the record’s creator identifier and derives a pseudonymous identifier to track the allowance. The app attempts to delete the challenge record after verification.</p>
+      <p>For Premium, the gateway verifies signed App Store download and subscription records and checks your access with Adapty using your Adapty profile ID. The gateway stores a derived identifier and usage counters to apply quotas and prevent abuse. Daily counters expire after the day ends. We retain the free-generation counter to enforce the lifetime allowance. The gateway does not retain prompts or the signed download record. You can turn off cloud AI in TidyTick Settings.</p>
 
       <h2>How we use information</h2>
       <ul>
@@ -145,7 +147,6 @@
         <li><strong>Analytics and crash data</strong> — according to Firebase default retention settings (typically up to 14 months for Analytics events unless configured otherwise)</li>
         <li><strong>Subscription records</strong> — for as long as needed to provide entitlements, resolve billing issues, and meet tax/accounting obligations</li>
         <li><strong>Support email</strong> — typically up to 24 months unless a longer period is needed for an open issue or legal requirement</li>
-        <li><strong>AI gateway cache</strong> — in-memory only, typically up to 30 minutes</li>
       </ul>
 
       <h2>Security</h2>

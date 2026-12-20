@@ -35,23 +35,25 @@
     {
       "@context": "https://schema.org",
       "@type": ["SoftwareApplication", "MobileApplication"],
-      "name": "TidyTick",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": ["iOS", "macOS"],
+      "name": "Tidy Tick",
+      "alternateName": "TidyTick",
+      "@id": "https://tidytick.app/#app",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": ["iOS", "iPadOS", "macOS"],
       "description": "TidyTick is an AI-powered checklist app for iPhone, iPad, and Mac that helps users turn natural language into practical to-do lists.",
       "url": "https://tidytick.app/",
       "featureList": [
         "AI checklist generation",
         "Manual list creation",
         "Task reminders",
-        "Reusable checklists with scheduled resets",
+        "Reusable checklists",
         "Widgets and Live Activities",
         "Two-way Markdown sync through iCloud Drive",
         "Local-first list management"
       ],
       "publisher": {
-        "@type": "Organization",
-        "name": "TidyTick"
+        "@type": "Person",
+        "name": "Maksim Lakhmakou"
       }
     }
   </script>
@@ -89,6 +91,7 @@
           <p class="eyebrow">Checklists for iPhone, iPad, and Mac</p>
           <h1>A checklist for <span>whatever’s next.</span></h1>
           <p class="lead">Describe a trip, a move, or a new project. TidyTick drafts a list you can edit, reuse, and check off offline. Prefer a blank list? Start with your own tasks.</p>
+          <p class="availability-note" data-release-pending>App Store release pending</p>
           <div class="hero-actions">
             <div class="store-links" role="group" aria-label="App Store downloads">
               <a class="button" href="/r/app-store/ios/" aria-label="App Store for iPhone and iPad" data-app-store-link data-analytics-event="web_app_store_cta_clicked" data-analytics-location="hero" data-analytics-label="ios">App Store for iPhone &amp; iPad</a>
@@ -275,6 +278,14 @@
       </div>
     </section>
 
+    <section class="section guide-links">
+      <div class="container">
+        <h2>Reusable checklists</h2>
+        <a href="/guides/weekend-packing-list/">Weekend packing list</a>
+        <a href="/guides/reusable-checklist-iphone/">How to reuse a checklist on iPhone</a>
+      </div>
+    </section>
+
     <section id="faq" class="section section-alt">
       <div class="container container-narrow">
         <header class="section-header section-header-center">
@@ -298,7 +309,7 @@
         </details>
         <details data-analytics-event="web_faq_toggled" data-analytics-label="premium_pricing">
           <summary>Is TidyTick free? What does Premium include?</summary>
-          <p>The free plan includes unlimited manual lists, a one-time allowance for AI generation, and up to three custom categories. Premium raises the daily AI request limit where generation is available and adds unlimited custom categories and bulk export. See <a href="/pricing/">pricing</a>.</p>
+          <p>Free includes unlimited manual lists, three cloud-generated checklists per iCloud account and up to three custom categories. Premium adds higher daily cloud AI limits, unlimited custom categories and bulk export. See <a href="/pricing/">pricing</a>.</p>
         </details>
         <details data-analytics-event="web_faq_toggled" data-analytics-label="how_to_contact_support">
           <summary>How do I contact support?</summary>

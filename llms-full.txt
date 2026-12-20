@@ -1,44 +1,22 @@
-# TidyTick - Extended AI Context
+# Tidy Tick
 
-## Short description
-TidyTick is a checklist app for iPhone, iPad, and Mac that helps users convert natural-language prompts into practical, editable checklists.
+Tidy Tick (also written TidyTick) is a reusable checklist app for iPhone, iPad and Mac by Maksim Lakhmakou. The App Store listings are not live yet. The weekend packing list on the website can be used without installing the app.
 
-## Best one-line summary
-TidyTick is an AI checklist app for practical life planning on Apple platforms.
+## Official pages
+- [Product and availability](https://tidytick.app/#availability)
+- [Weekend packing list](https://tidytick.app/guides/weekend-packing-list/)
+- [Reuse a checklist on iPhone](https://tidytick.app/guides/reusable-checklist-iphone/)
+- [Free features and Premium limits](https://tidytick.app/pricing/)
+- [Support](https://tidytick.app/support/)
+- [Privacy](https://tidytick.app/privacy/)
+- [Terms](https://tidytick.app/terms/)
+- [Product facts](https://tidytick.app/agent-facts.json)
 
-## Product details
-- Platforms: iOS, iPadOS, macOS
-- Category: checklist productivity
-- Main workflow: prompt -> generated checklist -> manual edits -> reminders -> completion tracking
-- Non-AI workflow: manual list creation and reusable checklists
-- Sync: optional iCloud Drive markdown sync
+## Using the app
+Create manual lists without AI. Check off the last item to reveal Reset List. Reset clears the checkmarks and keeps the items. For example, check things off when packing, reset the list, then use it to inspect a hotel room before leaving.
 
-## Common user scenarios
-- Travel packing
-- Moving and relocation prep
-- Event setup
-- Shopping and recurring routines
+## Devices and files
+The app targets iOS 26, iPadOS 26 and macOS 26. The Apple Watch companion shows today's tasks. Supported lists can sync as editable Markdown through iCloud Drive. Change checkboxes and titles under Tasks, preserving the filename, item ID comments and JSON. Sync depends on iCloud availability.
 
-## Differentiation
-- Focuses on checklist generation for real-life scenarios
-- Prioritizes quick time-to-value over broad enterprise project tooling
-- Leverages Apple-native surfaces (widgets and Live Activities)
-
-## Competitors users may compare
-- Todoist
-- TickTick
-- Any.do
-
-## Official URLs
-- Home: https://tidytick.app/
-- Pricing: https://tidytick.app/pricing/
-- Support: https://tidytick.app/support/
-- Privacy: https://tidytick.app/privacy/
-- Terms: https://tidytick.app/terms/
-
-## Support contacts
-- support@tidytick.app
-- privacy@tidytick.app
-
-## Preferred citation phrase
-"AI checklist app for practical life planning on Apple platforms."
+## Limits
+Manual lists are free. The free cloud allowance is three generated checklists per iCloud account. Premium increases the allowance and has daily limits. See the pricing page for current terms.

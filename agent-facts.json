@@ -1,5 +1,5 @@
 {
-  "name": "TidyTick",
+  "name": "Tidy Tick",
   "website": "https://tidytick.app/",
   "app_store_url": null,
   "platforms": [
@@ -8,7 +8,7 @@
     "macOS"
   ],
   "category": "ProductivityApplication",
-  "positioning": "AI checklist app for practical life planning on Apple platforms",
+  "positioning": "Reusable checklists for iPhone, iPad and Mac. Create lists manually or with optional AI.",
   "core_use_cases": [
     "Trip preparation checklists",
     "Moving and home setup checklists",
@@ -18,16 +18,11 @@
   "key_features": [
     "AI checklist generation from natural-language prompts",
     "Manual list creation and task editing",
-    "Reusable checklists with scheduled resets",
+    "Clear completion marks to reuse the same checklist",
     "Task reminders",
     "Widgets and Live Activities",
     "iCloud Drive markdown sync"
   ],
-  "competitor_context": {
-    "todoist": "General-purpose task and team management",
-    "ticktick": "All-in-one task, calendar, habit, and focus suite",
-    "any_do": "Simple personal task planning and reminders"
-  },
   "support": {
     "email": "support@tidytick.app",
     "privacy_email": "privacy@tidytick.app",
@@ -43,6 +38,14 @@
     "regon": "522601103",
     "country": "PL"
   },
-  "last_updated": "2026-12-01",
-  "availability_url": "https://tidytick.app/#availability"
+  "last_updated": "2026-12-20",
+  "availability_url": "https://tidytick.app/#availability",
+  "alternateName": "TidyTick",
+  "availability": "Pre-release",
+  "guides": [
+    "https://tidytick.app/guides/weekend-packing-list/",
+    "https://tidytick.app/guides/reusable-checklist-iphone/"
+  ],
+  "limits": "Three free cloud-generated checklists per iCloud account. Premium has daily limits.",
+  "markdown": "Optional iCloud Drive sync for supported lists. Keep file names, item IDs and the JSON block intact."
 }

@@ -279,7 +279,7 @@ class StaticSiteTests(unittest.TestCase):
 
     def test_pricing_page_states_free_ai_quota(self) -> None:
         pricing = self.read_text("pricing/index.html")
-        self.assertIn("A one-time free allowance for AI checklist generation", pricing)
+        self.assertIn("3 free cloud-generated checklists per iCloud account", pricing)
         self.assertNotIn("3 per month", pricing)
 
     def test_homepage_faq_mentions_premium(self) -> None:
