@@ -23,7 +23,7 @@ Open `http://127.0.0.1:8080/`. Do not open `index.html` directly; root-relative 
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
-node --test tests/site.test.cjs
+node --test tests/*.cjs ai-languages/worker.test.mjs
 ```
 
 ## Deploy (Cloudflare Workers)
@@ -32,7 +32,7 @@ Run the Python and Node tests, then publish the static assets.
 
 ```bash
 python3 -m unittest discover -s tests
-node --test tests/site.test.cjs
+node --test tests/*.cjs ai-languages/worker.test.mjs
 python3 scripts/build-static-site.py
 npx wrangler deploy
 ./scripts/verify-website-deploy.sh --release dist
@@ -46,7 +46,7 @@ See [the launch plan](docs/WEBSITE_LAUNCH_PLAN.md) for DNS and release checks.
 |------|---------|
 | `index.html` | Main marketing page |
 | `pricing/`, `support/`, `privacy/`, `terms/` | Product and legal pages |
-| `site.js`, `analytics-config.js` | Site behavior and optional browser tracking |
+| `site.js`, `analytics-config.js` | Site behavior and consent-gated GA4 on tidytick.app |
 | `app-store-config.js` | App Store release URLs read by the static build |
 | `agent-facts.json`, `llms.txt` | AI crawler context |
 | `ANALYTICS_EVENTS.md` | Website event catalog |

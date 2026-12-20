@@ -287,7 +287,7 @@
   "Free cloud generation requires iCloud. To verify the free allowance, the app writes a one-time challenge digest to the app’s public CloudKit database. That record contains no checklist text or prompt. Our Cloudflare gateway reads the record’s creator identifier and derives a pseudonymous identifier to track the allowance. The app attempts to delete the challenge record after verification.": "يتطلب الإنشاء المجاني في السحابة iCloud. للتحقق من الرصيد المجاني، يحفظ التطبيق بصمة تحدٍّ لمرة واحدة في قاعدة بيانات CloudKit العامة للتطبيق. لا يحتوي السجل على نص القائمة أو الطلب. تقرأ بوابة Cloudflare معرّف منشئ السجل وتشتق منه معرّفًا مستعارًا لتتبّع الرصيد. يحاول التطبيق حذف سجل التحدّي بعد التحقق.",
   "If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. You do not need a separate TidyTick account.": "إذا سمحت باستخدام الذكاء الاصطناعي السحابي وطلبت استخدامه، يرسل TidyTick طلبك وأي نص ذي صلة من القائمة إلى OpenAI لإنشاء النتيجة. لا تحتاج إلى حساب TidyTick منفصل.",
   "Server-side AI gateway": "بوابة ذكاء اصطناعي من الجانب الخادم",
-  "Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.": "قد يُحمَل موقع التسويق لـ TidyTick تحليل Google Analytics 4 (GA4) عند تكوين معرف قياس. يمكن لـ GA4 جمع مراجعات الصفحات، ومكان مُستَمَد من عنوان IP، ونوع الجهاز/المتصفح، ومصدر التوجّه. لا نستخدم الموقع لأغراض إعلانات متعددة المواقع، ولا نبيع بيانات زوار الموقع.",
+  "Only with your consent, Google Analytics 4 uses cookies to measure page views, clicks, scrolling, referral sources, browser, device and approximate location. We remember your choice in this browser for 180 days. Use Analytics settings at the bottom of any page to withdraw consent. We do not use these data for advertising or sell them.": "لا تستخدم خدمة Google Analytics 4 ملفات تعريف الارتباط إلا بموافقتك لتحليل مشاهدات الصفحات والنقرات والتمرير ومصادر الزيارات والمتصفح والجهاز والموقع التقريبي. نحفظ اختيارك في هذا المتصفح لمدة 180 يومًا. يمكنك سحب موافقتك من «إعدادات التحليلات» أسفل أي صفحة. لا نبيع هذه البيانات ولا نستخدمها للإعلانات.",
   "We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.": "نحصي أيضًا طلبات الوصول إلى روابط App Store وعمليات إعادة التوجيه إلى Apple لمعرفة المنصات التي تهم الزوار.",
   "We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.": "نستخدم Cloudflare Web Analytics لقياس مشاهدات الصفحات والزيارات ومصادر الإحالة وأداء الصفحات. لا تستخدم Cloudflare Web Analytics ملفات تعريف الارتباط ولا تتعقّب الزوار الأفراد عبر المواقع.",
   "Website (tidytick.app)": "الموقع الإلكتروني (tidytick.app)",
@@ -398,7 +398,7 @@
   "TidyTick for Mac": "TidyTick لـ Mac",
   "TidyTick for Mac — TidyTick": "TidyTick لـ Mac — TidyTick",
   "When sync is enabled, supported lists are saved as Markdown files in iCloud Drive without attachment files. Local attachments stay on your device. Media added using the cloud attachments feature is stored in iCloud. Invited participants can access the shared list and its cloud attachments through Apple CloudKit. Apple handles iCloud data under its privacy policy.": "عند تفعيل المزامنة تُحفظ القوائم المدعومة كملفات Markdown في iCloud Drive من دون ملفات المرفقات. تبقى المرفقات المحلية على الجهاز. تُحفظ الوسائط المضافة بميزة المرفقات السحابية في iCloud. يمكن للمدعوين الوصول إلى القائمة المشتركة ومرفقاتها السحابية عبر Apple CloudKit. تعالج Apple بيانات iCloud وفق سياسة خصوصيتها.",
-  "{0} December 19, 2026": "{0} 19 ديسمبر 2026",
+  "{0} December 20, 2026": "{0} 20 ديسمبر 2026",
   "Reusable checklists": "قوائم قابلة لإعادة الاستخدام",
   "App Store release pending": "بانتظار الإصدار على App Store",
   "Weekend packing list": "قائمة أمتعة لعطلة نهاية الأسبوع",
@@ -429,5 +429,9 @@
   "Edit item": "تعديل العنصر",
   "Reset List": "إعادة تعيين القائمة",
   "Weekend packing list · Tidy Tick": "قائمة أمتعة لعطلة نهاية الأسبوع · Tidy Tick",
-  "How to reuse a checklist on iPhone · Tidy Tick": "كيفية إعادة استخدام قائمة على iPhone · Tidy Tick"
+  "How to reuse a checklist on iPhone · Tidy Tick": "كيفية إعادة استخدام قائمة على iPhone · Tidy Tick",
+  "Analytics settings": "إعدادات التحليلات",
+  "Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.": "هل تسمح لخدمة Google Analytics باستخدام ملفات تعريف الارتباط لقياس مشاهدات الصفحات والنقرات والتمرير؟ يمكنك تغيير اختيارك في أي وقت.",
+  "Decline": "رفض",
+  "Allow": "سماح"
 }

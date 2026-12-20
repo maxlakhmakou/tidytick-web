@@ -287,7 +287,7 @@
   "Free cloud generation requires iCloud. To verify the free allowance, the app writes a one-time challenge digest to the app’s public CloudKit database. That record contains no checklist text or prompt. Our Cloudflare gateway reads the record’s creator identifier and derives a pseudonymous identifier to track the allowance. The app attempts to delete the challenge record after verification.": "La génération en nuage gratuite nécessite iCloud. Pour vérifier l'allowance gratuite, l'application écrit un digest de défi unique dans la base de données CloudKit publique de l'application. Ce enregistrement ne contient ni du texte de liste ni d'indication. Notre gateway Cloudflare lit l'identifiant du créateur et déduit un identifiant pseudo-anonyme pour suivre l'allowance. L'application tente de supprimer l'enregistrement du défi après vérification.",
   "If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. You do not need a separate TidyTick account.": "Si vous autorisez l'IA en nuage et que vous la demandez, TidyTick envoie votre prompt et tout texte de liste de contrôle pertinent à OpenAI pour générer un résultat. Vous n'avez pas besoin d'un compte TidyTick séparé.",
   "Server-side AI gateway": "Portail d'IA côté serveur",
-  "Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.": "Notre site de marketing peut charger Google Analytics 4 (GA4) lorsque l'ID de mesure est configuré. GA4 peut recueillir les visites de page, une localisation approximative dérivée de l'adresse IP, le type de dispositif/navigateur et la source de référant. Nous ne utilisons pas le site pour des publicités inter-sites et ne vendons pas les données des visiteurs.",
+  "Only with your consent, Google Analytics 4 uses cookies to measure page views, clicks, scrolling, referral sources, browser, device and approximate location. We remember your choice in this browser for 180 days. Use Analytics settings at the bottom of any page to withdraw consent. We do not use these data for advertising or sell them.": "Avec votre accord uniquement, Google Analytics 4 utilise des cookies pour mesurer les pages vues, les clics, le défilement, les sources de trafic, le navigateur, l’appareil et la position approximative. Votre choix est conservé dans ce navigateur pendant 180 jours. Vous pouvez retirer votre accord dans « Paramètres de mesure d’audience » en bas de chaque page. Nous ne vendons pas ces données et ne les utilisons pas à des fins publicitaires.",
   "We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.": "Nous comptons également les demandes vers nos liens de l'App Store et les redirigements vers Apple afin de comprendre lesquelles plates-formes intéressent les visiteurs.",
   "We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.": "Nous utilisons Cloudflare Web Analytics pour mesurer les visites de pages, les arrivées, les sources de référencement et le rendement des pages. Cloudflare Web Analytics ne utilise pas de cookies ni ne suit individuellement les visiteurs sur plusieurs sites.",
   "Website (tidytick.app)": "Site web (tidytick.app)",
@@ -398,7 +398,7 @@
   "TidyTick for Mac": "TidyTick pour Mac",
   "TidyTick for Mac — TidyTick": "TidyTick pour Mac — TidyTick",
   "When sync is enabled, supported lists are saved as Markdown files in iCloud Drive without attachment files. Local attachments stay on your device. Media added using the cloud attachments feature is stored in iCloud. Invited participants can access the shared list and its cloud attachments through Apple CloudKit. Apple handles iCloud data under its privacy policy.": "Si vous activez la synchronisation, les listes compatibles sont enregistrées au format Markdown dans iCloud Drive sans les fichiers joints. Les pièces jointes locales restent sur l’appareil. Les médias ajoutés avec la fonction de pièces jointes dans le cloud sont stockés dans iCloud. Les personnes invitées peuvent accéder à la liste partagée et à ses pièces jointes dans le cloud via Apple CloudKit. Apple traite les données iCloud conformément à sa politique de confidentialité.",
-  "{0} December 19, 2026": "{0} 19 décembre 2026",
+  "{0} December 20, 2026": "{0} 20 décembre 2026",
   "Reusable checklists": "Listes réutilisables",
   "App Store release pending": "Sortie sur l’App Store à venir",
   "Weekend packing list": "Liste de voyage pour le week-end",
@@ -429,5 +429,9 @@
   "Edit item": "Modifier l’élément",
   "Reset List": "Réinitialiser",
   "Weekend packing list · Tidy Tick": "Liste de voyage pour le week-end · Tidy Tick",
-  "How to reuse a checklist on iPhone · Tidy Tick": "Réutiliser une liste sur iPhone · Tidy Tick"
+  "How to reuse a checklist on iPhone · Tidy Tick": "Réutiliser une liste sur iPhone · Tidy Tick",
+  "Analytics settings": "Paramètres de mesure d’audience",
+  "Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.": "Autoriser les cookies Google Analytics pour mesurer les pages vues, les clics et le défilement ? Vous pouvez modifier votre choix à tout moment.",
+  "Decline": "Refuser",
+  "Allow": "Autoriser"
 }

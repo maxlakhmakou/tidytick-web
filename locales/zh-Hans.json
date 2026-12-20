@@ -287,7 +287,7 @@
   "Free cloud generation requires iCloud. To verify the free allowance, the app writes a one-time challenge digest to the app’s public CloudKit database. That record contains no checklist text or prompt. Our Cloudflare gateway reads the record’s creator identifier and derives a pseudonymous identifier to track the allowance. The app attempts to delete the challenge record after verification.": "免费使用云端 AI 生成清单需要 iCloud。为核实免费额度，应用会将一次性验证挑战的摘要写入应用的 CloudKit 公共数据库。该记录不含清单文本或请求内容。Cloudflare 网关读取记录创建者的标识符，据此生成用于跟踪额度的假名标识符。验证后，应用会尝试删除该记录。",
   "If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. You do not need a separate TidyTick account.": "如果你允许云AI并请求它，TidyTick会将你的提示及相关清单文本发送至OpenAI以生成结果。你无需单独的TidyTick账户。",
   "Server-side AI gateway": "服务器端AI网关",
-  "Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.": "我们的营销页面在配置了测量 ID 时可能会加载 Google Analytics 4（GA4）。GA4 可能会收集页面浏览量、根据 IP 地址推断的近似位置、设备/浏览器类型以及来源页面信息。我们不使用该网站进行跨站广告投放，也不会出售网站访客数据。",
+  "Only with your consent, Google Analytics 4 uses cookies to measure page views, clicks, scrolling, referral sources, browser, device and approximate location. We remember your choice in this browser for 180 days. Use Analytics settings at the bottom of any page to withdraw consent. We do not use these data for advertising or sell them.": "仅在你同意后，Google Analytics 4 才会使用 Cookie 分析页面浏览、点击、滚动、访问来源、浏览器、设备和大致位置。我们会在此浏览器中保留你的选择 180 天。你可以通过任一页面底部的“分析设置”撤回同意。我们不会出售这些数据或将其用于广告。",
   "We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.": "我们还统计了对App Store链接的请求及跳转至Apple的情况，以便了解访客对哪些平台感兴趣。",
   "We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.": "我们使用 Cloudflare Web Analytics 来测量页面浏览量、访问次数、来源站点以及页面性能。Cloudflare Web Analytics 不使用cookies，也不会在不同网站间追踪个人访客。",
   "Website (tidytick.app)": "网站 (tidytick.app)",
@@ -398,7 +398,7 @@
   "TidyTick for Mac": "Mac 版 TidyTick",
   "TidyTick for Mac — TidyTick": "Mac 版 TidyTick — TidyTick",
   "When sync is enabled, supported lists are saved as Markdown files in iCloud Drive without attachment files. Local attachments stay on your device. Media added using the cloud attachments feature is stored in iCloud. Invited participants can access the shared list and its cloud attachments through Apple CloudKit. Apple handles iCloud data under its privacy policy.": "开启同步后，支持的清单将以 Markdown 文件形式存入 iCloud Drive，不包含附件文件。本地附件保留在设备上。通过云端附件功能添加的媒体存储在 iCloud 中。受邀者可通过 Apple CloudKit 访问共享清单及其云端附件。Apple 按照其隐私政策处理 iCloud 数据。",
-  "{0} December 19, 2026": "{0} 2026年12月19日",
+  "{0} December 20, 2026": "{0} 2026年12月20日",
   "Reusable checklists": "可重复使用的清单",
   "App Store release pending": "尚未在 App Store 上架",
   "Weekend packing list": "周末旅行打包清单",
@@ -429,5 +429,9 @@
   "Edit item": "编辑项目",
   "Reset List": "重置列表",
   "Weekend packing list · Tidy Tick": "周末旅行打包清单 · Tidy Tick",
-  "How to reuse a checklist on iPhone · Tidy Tick": "如何在 iPhone 上重复使用清单 · Tidy Tick"
+  "How to reuse a checklist on iPhone · Tidy Tick": "如何在 iPhone 上重复使用清单 · Tidy Tick",
+  "Analytics settings": "分析设置",
+  "Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.": "是否允许 Google Analytics 使用 Cookie 统计页面浏览、点击和滚动情况？你可以随时更改选择。",
+  "Decline": "拒绝",
+  "Allow": "允许"
 }

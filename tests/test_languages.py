@@ -23,6 +23,13 @@ class LocaleTests(unittest.TestCase):
             for file in folder.rglob("index.html"):
                 html=BeautifulSoup(file.read_text(),"html.parser")
                 lang=html.html["lang"]
+                prompt = html.select_one("#analytics-choice[hidden]")
+                self.assertEqual(prompt["data-path"], "/"+str(file.relative_to(folder))[:-len("index.html")])
+                self.assertEqual(prompt.a["href"], loc.path(lang,"privacy"))
+                self.assertEqual(len(prompt.select("button[data-choice]")), 2)
+                self.assertIsNotNone(html.select_one("#analytics-settings[hidden]"))
+                self.assertIsNotNone(html.select_one('script[src^="/analytics-config.js?v="]'))
+                self.assertIsNone(html.select_one('script[src*="googletagmanager"]'))
                 self.assertEqual(html.html["dir"],"rtl" if lang=="ar" else "ltr")
                 for a in html.select("a[href^='/']"):
                     dest=urlsplit(a["href"]).path
@@ -95,7 +102,7 @@ class LocaleTests(unittest.TestCase):
         self.assertEqual(set(months),set(loc.LOCALES)-{"en"})
         for lang,(dec,aug) in months.items():
             texts=loc.catalog(lang,keys)
-            for original,part in [("{0} December 19, 2026",dec),("{0} August 20, 2026",aug)]:
+            for original,part in [("{0} December 20, 2026",dec),("{0} August 20, 2026",aug)]:
                 self.assertIn(part,texts[original],lang)
             for route in ["privacy","terms"]:
                 original=loc.template(route)

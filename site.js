@@ -7,25 +7,6 @@
     }
   }
 
-  (function initGA4() {
-    const measurementId = window.TIDYTICK_GA4_ID;
-    if (!measurementId) {
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
-    document.head.appendChild(script);
-
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag() {
-      window.dataLayer.push(arguments);
-    };
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId, { send_page_view: false });
-  })();
-
   function initMobileNav() {
     const header = document.querySelector(".site-header");
     const toggle = document.querySelector(".nav-toggle");
@@ -97,7 +78,155 @@
   markCurrentNavLink();
 
   const pageName = document.body?.dataset?.pageName || "unknown";
-  const debugAnalytics = window.location.search.includes("debug_analytics=1");
+  const debugAnalytics = /(?:^|[?&])debug_analytics=1(?:&|$)/.test(window.location.search);
+  const measurementId = window.TIDYTICK_OPT_IN_GA4_ID;
+  const prompt = document.getElementById("analytics-choice");
+  const settings = document.getElementById("analytics-settings");
+  const choiceKey = "tidytick.analytics.v1";
+  const lifetime = 180 * 86400;
+  let allowed = false;
+  let loaded = false;
+  let expires = 0;
+  let hasView = false;
+  let qa = debugAnalytics;
+
+  function readChoice() {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(choiceKey));
+      if (saved && Number.isFinite(saved.until) && saved.until > Date.now() &&
+          ["allow","deny"].includes(saved.choice)) return saved;
+    } catch { /* Missing or blocked storage defaults to no collection. */ }
+    return null;
+  }
+
+  function referral() {
+    try {
+      const host = new URL(document.referrer).hostname;
+      const known = ["chatgpt.com","chat.openai.com","gemini.google.com","perplexity.ai",
+        "claude.ai","copilot.microsoft.com","bing.com","duckduckgo.com","tidytick.app",
+        "google.com","google.pl","google.de","google.co.uk","google.fr","google.es"];
+      const source = known.find(s => host === s || host.endsWith("." + s));
+      return source ? "https://" + source + "/" : "";
+    } catch { return ""; }
+  }
+
+  function stopGoogle() {
+    allowed = false;
+    window["ga-disable-" + measurementId] = true;
+    if (loaded) window.gtag("consent", "update", {analytics_storage:"denied"});
+    try {
+      for (const name of ["_ga", "_ga_" + measurementId.slice(2)]) {
+        const remove = name + "=; Max-Age=0; Path=/; Secure; SameSite=Lax";
+        document.cookie = remove;
+        document.cookie = remove + "; Domain=tidytick.app";
+      }
+    } catch { /* Cookies unavailable. */ }
+  }
+
+  function startGoogle() {
+    if (allowed) return;
+    allowed = true;
+    window["ga-disable-" + measurementId] = false;
+    if (!loaded) {
+      window.dataLayer = [];
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };
+      window.gtag("consent", "default", {analytics_storage:"denied", ad_storage:"denied",
+        ad_user_data:"denied", ad_personalization:"denied"});
+      window.gtag("consent", "update", {analytics_storage:"granted"});
+      // The linked Google tag can configure its destination during initialization.
+      // Supply the sanitized defaults before it can emit an automatic view.
+      const defaults = {
+        send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false,
+        cookie_domain:"none", cookie_expires:lifetime, cookie_update:false,
+        page_location:window.location.origin + prompt.dataset.path, page_referrer:referral(),
+        page_title:document.title, app_platform:"web", analytics_environment:qa ? "qa" : "production",
+        ...(qa ? {debug_mode:true} : {})
+      };
+      window.gtag("set", defaults);
+      window.gtag("js", new Date());
+      window.gtag("config", measurementId, defaults);
+      const script = document.createElement("script");
+      script.async = true;
+      script.referrerPolicy = "no-referrer";
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);
+      document.head.appendChild(script);
+      loaded = true;
+    } else {
+      window.gtag("consent", "update", {analytics_storage:"granted"});
+    }
+    if (!hasView) {
+      hasView = true;
+      window.gtag("event", "page_view", eventDefaults());
+      trackPageView();
+    }
+  }
+
+  function initChoice() {
+    if (!prompt || !settings || !/^G-[A-Z0-9]+$/.test(measurementId) ||
+        window.location.origin !== "https://tidytick.app" || prompt.dataset.path !== window.location.pathname) return;
+    try {
+      if (debugAnalytics) window.sessionStorage.setItem("tidytick.analytics.qa","1");
+      qa = qa || window.sessionStorage.getItem("tidytick.analytics.qa") === "1";
+    } catch { /* Keep this page's QA flag. */ }
+    const buttons = prompt.querySelectorAll("button[data-choice]");
+    function show(open) {
+      prompt.hidden = !open;
+      settings.setAttribute("aria-expanded", String(open));
+    }
+    function apply(saved) {
+      expires = saved?.until || 0;
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.choice === saved?.choice));
+      }
+      show(!saved);
+      if (saved?.choice === "allow") startGoogle();
+      else stopGoogle();
+    }
+    settings.hidden = false;
+    settings.addEventListener("click", () => {
+      show(prompt.hidden);
+      if (!prompt.hidden) buttons[0].focus({preventScroll:true});
+    });
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const saved = {choice:button.dataset.choice, until:Date.now() + lifetime*1000};
+        try { window.localStorage.setItem(choiceKey, JSON.stringify(saved)); }
+        catch { /* Choice applies only to this document. */ }
+        apply(saved);
+        settings.focus({preventScroll:true});
+      });
+    }
+    window.addEventListener("storage", e => {
+      if (e.key === choiceKey || e.key === null) apply(readChoice());
+    });
+    window.addEventListener("pageshow", e => { if (e.persisted) apply(readChoice()); });
+    apply(readChoice());
+  }
+
+  const events = new Set(["web_page_view","web_nav_clicked","web_app_store_cta_clicked",
+    "web_support_cta_clicked","web_support_email_clicked","web_faq_toggled",
+    "web_outbound_link_clicked","web_scroll_depth_reached"]);
+  const targets = new Set(["ios","mac","can_i_use_without_ai","faq","features","how_it_works",
+    "how_to_contact_support","premium_pricing","pricing","privacy","support","support_email",
+    "support_page_link","supported_devices","terms","use_cases","where_lists_stored","who_is_tidytick_for","scroll_depth"]);
+  const places = new Set(["header","footer","hero","bottom","prelaunch","store_picker","faq","page"]);
+
+  function eventDefaults() {
+    return {send_to:measurementId, page_name:pageName, app_platform:"web",
+      analytics_environment:qa ? "qa" : "production", ...(qa ? {debug_mode:true} : {})};
+  }
+
+  function sendGoogle(eventName, params) {
+    if (!allowed || !events.has(eventName)) return;
+    if (Date.now() >= expires) { stopGoogle(); return; }
+    const fields = eventDefaults();
+    if (places.has(params.location)) fields.web_location = params.location;
+    if (targets.has(params.label)) fields.web_target = params.label;
+    if (typeof params.is_open === "boolean") fields.is_open = params.is_open;
+    if ([25,50,75,90].includes(params.depth_percent)) fields.depth_percent = params.depth_percent;
+    if (["mailto","external"].includes(params.outbound_type)) fields.outbound_type = params.outbound_type;
+    window.gtag("event", eventName, fields);
+  }
 
   function safePushToDataLayer(eventName, params) {
     if (!Array.isArray(window.dataLayer)) {
@@ -133,13 +262,17 @@
       ...customParams
     };
 
-    safePushToDataLayer(eventName, params);
-    safePushToGtag(eventName, params);
-    safePushToPlausible(eventName, params);
+    if (measurementId) {
+      sendGoogle(eventName, params);
+    } else {
+      safePushToDataLayer(eventName, params);
+      safePushToGtag(eventName, params);
+      safePushToPlausible(eventName, params);
+    }
 
-    if (debugAnalytics) {
+    if (debugAnalytics && events.has(eventName)) {
       // Useful for local QA without a connected analytics vendor.
-      console.log("[tidytick-analytics]", eventName, params);
+      console.log("[tidytick-analytics]", eventName);
     }
   }
 
@@ -217,6 +350,7 @@
     const reached = new Set();
 
     function evaluateScrollDepth() {
+      if (measurementId && !allowed) return;
       const maxScrollable = document.documentElement.scrollHeight - window.innerHeight;
       if (maxScrollable <= 0) {
         return;
@@ -241,10 +375,10 @@
   window.tidytickAnalytics = {
     track: track
   };
-  window.tidytickAnalytics = window.tidytickAnalytics;
   window.listiqAnalytics = window.tidytickAnalytics;
 
-  trackPageView();
+  if (measurementId) initChoice();
+  else trackPageView();
   attachClickTracking();
   attachFaqTracking();
   attachScrollDepthTracking();

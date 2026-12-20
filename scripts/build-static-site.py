@@ -51,7 +51,7 @@ def build(destination, preview=False):
     from localize import generate
     versions = {
         file: hashlib.sha256((ROOT / file).read_bytes()).hexdigest()[:12]
-        for file in ("styles.css", "site.js", "packing.js", "favicon.svg", "favicon-32.png",
+        for file in ("styles.css", "site.js", "analytics-config.js", "packing.js", "favicon.svg", "favicon-32.png",
                      "apple-touch-icon.png", "images/app-icon-128.png")
     }
     files = [ROOT / path for path in PUBLIC_FILES]

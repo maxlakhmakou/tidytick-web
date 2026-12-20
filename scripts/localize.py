@@ -15,7 +15,10 @@ ROUTES = ("", "pricing", "support", "ai-languages", "privacy", "terms",
           "r/app-store", "r/app-store/ios", "r/app-store/mac")
 COPY = ["Language","Close navigation menu","View in English","Dismiss",
         "This translation is for reference. Read the English original.",
-        "On-device AI languages"]
+        "On-device AI languages",
+        "Analytics settings",
+        "Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.",
+        "Decline", "Allow"]
 KEEP = {"TidyTick", "Tidy Tick", "iPhone & iPad", "Mac App Store", "iCloud Drive",
         "Apple Intelligence", "Premium", "Apple", "OpenAI", "Adapty", "Cloudflare",
         "REGON:", "AI", "iOS", "macOS", "Markdown", "TidyTick Premium", "App Store"}
@@ -204,6 +207,24 @@ def render(route, lang, texts, published, preview):
             link=tag("a",href=path(lang,"ai-languages"))
             link.string=tr(COPY[5])
             nav.append(link)
+    settings=tag("button", type="button", id="analytics-settings", hidden="",
+                 **{"aria-controls":"analytics-choice","aria-expanded":"false"})
+    settings.string=tr("Analytics settings")
+    (soup.select_one("footer nav") or soup.footer or soup.main).append(settings)
+    prompt=tag("aside", id="analytics-choice", hidden="", **{"aria-label":tr("Analytics settings"),
+               "data-path":path(lang,route)})
+    message=tag("p")
+    message.string=tr("Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.")
+    privacy=tag("a", href=path(lang,"privacy"))
+    privacy.string=tr("Privacy")
+    message.extend([" ",privacy])
+    actions=tag("div")
+    for action, label in [("deny","Decline"), ("allow","Allow")]:
+        button=tag("button", type="button", **{"data-choice":action})
+        button.string=tr(label)
+        actions.append(button)
+    prompt.extend([message,actions])
+    soup.body.append(prompt)
     # Match the app display name in marketing copy, keeping URLs, protocol
     # values, legal documents and the machine-readable alias intact.
     if route not in ("privacy", "terms"):

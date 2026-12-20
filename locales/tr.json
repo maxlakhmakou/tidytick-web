@@ -287,7 +287,7 @@
   "Free cloud generation requires iCloud. To verify the free allowance, the app writes a one-time challenge digest to the app’s public CloudKit database. That record contains no checklist text or prompt. Our Cloudflare gateway reads the record’s creator identifier and derives a pseudonymous identifier to track the allowance. The app attempts to delete the challenge record after verification.": "Ücretsiz bulut oluşturması iCloud'ye ihtiyaç duyar. Ücretsiz kullanım sınırını doğrulamak için uygulama, uygulamanın publik CloudKit veritabanına bir kezlik challenge hash değerini yazıyor. Bu kayıt, kontrol listesi metni veya komutu içermez. Cloudflare aracımız, kaydın yaratıcısı kimliğini okuyup, bu kimliği kullanarak anonim bir kimlik oluşturup kullanım sınırını takip eder. Doğrulama sonrası uygulama challenge kaydını silmeye çalışır.",
   "If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. You do not need a separate TidyTick account.": "Bulut AI'yi etkinleştirip istersen, TidyTick, promptunu ve ilgili kontrol listelerinin metnini OpenAI'ye göndererek sonuç üretir. Ayrı bir TidyTick hesabına gerek yok.",
   "Server-side AI gateway": "Sunucu tarafinden AI kapısı",
-  "Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.": "Pazarlama siteniz, bir ölçüm kimliği yapılandırıldığında Google Analytics 4 (GA4)’i yükleyebilir. GA4, sayfa görüntülemeleri, IP adresi üzerinden elde edilen yaklaşık konum, cihaz/tarayıcı türü ve yönlendirme kaynaklarını toplayabilir. Sitenin, farklı sitelerde reklam yapmaya veya kullanıcı verilerini satmaya yönelik kullanımını yapmadığını ve sitenin ziyaretçilerinin verilerini satmadığını belirtmek isteriz.",
+  "Only with your consent, Google Analytics 4 uses cookies to measure page views, clicks, scrolling, referral sources, browser, device and approximate location. We remember your choice in this browser for 180 days. Use Analytics settings at the bottom of any page to withdraw consent. We do not use these data for advertising or sell them.": "Google Analytics 4 yalnızca izninizle sayfa görüntülemelerini, tıklamaları, kaydırmayı, trafik kaynaklarını, tarayıcıyı, cihazı ve yaklaşık konumu analiz etmek için çerez kullanır. Seçiminizi bu tarayıcıda 180 gün saklarız. İzninizi herhangi bir sayfanın altındaki “Analiz ayarları” bölümünden geri çekebilirsiniz. Bu verileri satmayız veya reklam için kullanmayız.",
   "We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.": "Uygulama Mağazamızın bağlantılarına ve Apple'a yönlendirmelerimize de erişim yaparız ve bu sayede ziyaretçilerin hangi platformlara ilgi duyduklarını anlayabiliriz.",
   "We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.": "Sayfa görüntülemeleri, ziyaretler, yönlendirme kaynakları ve sayfa performansını ölçmek için Cloudflare Web Analytics'ı kullanıyoruz. Cloudflare Web Analytics, çerez kullanmaz ve siteler arası bireysel ziyaretçileri takip etmez.",
   "Website (tidytick.app)": "Web sitesi (tidytick.app)",
@@ -398,7 +398,7 @@
   "TidyTick for Mac": "TidyTick için Mac",
   "TidyTick for Mac — TidyTick": "TidyTick Mac için — TidyTick",
   "When sync is enabled, supported lists are saved as Markdown files in iCloud Drive without attachment files. Local attachments stay on your device. Media added using the cloud attachments feature is stored in iCloud. Invited participants can access the shared list and its cloud attachments through Apple CloudKit. Apple handles iCloud data under its privacy policy.": "Eşzamanlama açıksa desteklenen listeler ek dosyaları olmadan Markdown biçiminde iCloud Drive’a kaydedilir. Yerel ekler cihazda kalır. Bulut eki özelliğiyle eklenen medya iCloud’da saklanır. Davet edilen kişiler Apple CloudKit üzerinden paylaşılan listeye ve buluttaki eklerine erişebilir. Apple, iCloud verilerini kendi gizlilik politikasına göre işler.",
-  "{0} December 19, 2026": "{0} 19 Aralık 2026",
+  "{0} December 20, 2026": "{0} 20 Aralık 2026",
   "Reusable checklists": "Yeniden kullanılabilir listeler",
   "App Store release pending": "App Store’da yayımlanmayı bekliyor",
   "Weekend packing list": "Hafta sonu valiz listesi",
@@ -429,5 +429,9 @@
   "Edit item": "Öğeyi düzenle",
   "Reset List": "Listeyi Sıfırla",
   "Weekend packing list · Tidy Tick": "Hafta sonu valiz listesi · Tidy Tick",
-  "How to reuse a checklist on iPhone · Tidy Tick": "iPhone’da kontrol listesini yeniden kullanma · Tidy Tick"
+  "How to reuse a checklist on iPhone · Tidy Tick": "iPhone’da kontrol listesini yeniden kullanma · Tidy Tick",
+  "Analytics settings": "Analiz ayarları",
+  "Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.": "Google Analytics’in sayfa görüntülemelerini, tıklamaları ve kaydırmayı ölçmek için çerez kullanmasına izin veriyor musunuz? Seçiminizi istediğiniz zaman değiştirebilirsiniz.",
+  "Decline": "Reddet",
+  "Allow": "İzin ver"
 }

@@ -1,3 +1,28 @@
+/* The site remains usable with analytics off, including on narrow screens. */
+#analytics-settings {
+  border: 0; background: none; color: var(--muted); font: inherit; font-size: .9rem;
+  padding: .5rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .22em;
+}
+#analytics-settings:hover { color: var(--brand); }
+main > #analytics-settings { margin: 1.5rem auto; }
+main > #analytics-settings:not([hidden]) { display: block; }
+#analytics-choice {
+  position: fixed; z-index: 20; inset-inline-end: 1rem; bottom: max(1rem,env(safe-area-inset-bottom));
+  width: min(26rem,calc(100% - 2rem)); max-height: 60vh; overflow-y: auto;
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+  box-shadow: var(--shadow); border-radius: 1.25rem; padding: 1.15rem; overflow-wrap: anywhere;
+}
+#analytics-choice p { margin: 0 0 .85rem; font-size: .94rem; line-height: 1.5; }
+#analytics-choice a { color: var(--brand); text-decoration: underline; }
+#analytics-choice div { display: flex; flex-wrap: wrap; gap: .6rem; }
+#analytics-choice button {
+  background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+  font: inherit; cursor: pointer; min-height: 44px; padding: .5rem; border-radius: .8rem;
+  min-width: 0; flex: 1 1 7rem; overflow-wrap: anywhere;
+}
+#analytics-choice button:hover, #analytics-choice button[aria-pressed=true] { border-color: var(--brand); color: var(--brand); }
+#analytics-choice button[aria-pressed=true] { text-decoration: underline; }
+body:has(#analytics-choice:not([hidden])) { padding-bottom: 16rem; }
 :root {
   color-scheme: dark;
   --bg: #091217;

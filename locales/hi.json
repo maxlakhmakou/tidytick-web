@@ -287,7 +287,7 @@
   "Free cloud generation requires iCloud. To verify the free allowance, the app writes a one-time challenge digest to the app’s public CloudKit database. That record contains no checklist text or prompt. Our Cloudflare gateway reads the record’s creator identifier and derives a pseudonymous identifier to track the allowance. The app attempts to delete the challenge record after verification.": "मुफ़्त क्लाउड जनरेशन के लिए iCloud चाहिए। मुफ़्त सीमा की पुष्टि के लिए ऐप अपने सार्वजनिक CloudKit डेटाबेस में एक बार इस्तेमाल होने वाली चुनौती का हैश लिखता है। इसमें सूची का पाठ या अनुरोध नहीं होता। हमारा Cloudflare गेटवे रिकॉर्ड बनाने वाले का पहचानकर्ता पढ़ता है और सीमा का हिसाब रखने के लिए उससे एक छद्म पहचानकर्ता बनाता है। पुष्टि के बाद ऐप रिकॉर्ड हटाने की कोशिश करता है।",
   "If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. You do not need a separate TidyTick account.": "अगर आप क्लाउड AI की अनुमति देते हैं और उसके इस्तेमाल का अनुरोध करते हैं तो TidyTick आपका अनुरोध और सूची का संबंधित पाठ परिणाम बनाने के लिए OpenAI को भेजता है। अलग TidyTick खाते की ज़रूरत नहीं है।",
   "Server-side AI gateway": "सर्वर-पर AI गेटवे",
-  "Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.": "माप आईडी सेट होने पर हमारी मार्केटिंग साइट Google Analytics 4 (GA4) लोड कर सकती है। GA4 पेज व्यू, IP पते से अनुमानित स्थान, डिवाइस और ब्राउज़र का प्रकार और रेफ़रल स्रोत इकट्ठा कर सकता है। हम अलग-अलग साइटों पर विज्ञापन दिखाने के लिए इस वेबसाइट का उपयोग नहीं करते और आगंतुकों का डेटा नहीं बेचते।",
+  "Only with your consent, Google Analytics 4 uses cookies to measure page views, clicks, scrolling, referral sources, browser, device and approximate location. We remember your choice in this browser for 180 days. Use Analytics settings at the bottom of any page to withdraw consent. We do not use these data for advertising or sell them.": "सिर्फ़ आपकी सहमति से Google Analytics 4 कुकी का इस्तेमाल करके पेज व्यू, क्लिक, स्क्रॉल, ट्रैफ़िक के स्रोत, ब्राउज़र, डिवाइस और अनुमानित जगह का विश्लेषण करता है। हम आपकी पसंद इस ब्राउज़र में 180 दिनों तक रखते हैं। किसी भी पेज के नीचे “ऐनलिटिक्स सेटिंग” से आप सहमति वापस ले सकते हैं। हम यह डेटा न बेचते हैं और न ही विज्ञापनों में इस्तेमाल करते हैं।",
   "We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.": "आगंतुकों की रुचि किन प्लैटफ़ॉर्म में है, यह समझने के लिए हम App Store लिंक के अनुरोध और Apple पर रीडायरेक्ट भी गिनते हैं।",
   "We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.": "हम पेज व्यू, विज़िट, रेफ़रल के स्रोत और पेज का प्रदर्शन मापने के लिए Cloudflare Web Analytics का उपयोग करते हैं। Cloudflare Web Analytics कुकी इस्तेमाल नहीं करता और अलग-अलग वेबसाइटों पर किसी व्यक्ति को ट्रैक नहीं करता।",
   "Website (tidytick.app)": "वेबसाइट (tidytick.app)",
@@ -398,7 +398,7 @@
   "TidyTick for Mac": "TidyTick लिए Macintosh",
   "TidyTick for Mac — TidyTick": "TidyTick लिए Mac — TidyTick",
   "When sync is enabled, supported lists are saved as Markdown files in iCloud Drive without attachment files. Local attachments stay on your device. Media added using the cloud attachments feature is stored in iCloud. Invited participants can access the shared list and its cloud attachments through Apple CloudKit. Apple handles iCloud data under its privacy policy.": "सिंक चालू करने पर समर्थित सूचियाँ iCloud Drive में Markdown फ़ाइलों के रूप में सहेजी जाती हैं। इनमें अटैचमेंट फ़ाइलें शामिल नहीं होतीं। स्थानीय अटैचमेंट डिवाइस पर रहते हैं। क्लाउड अटैचमेंट सुविधा से जोड़ा गया मीडिया iCloud में रहता है। आमंत्रित लोग Apple CloudKit से साझा सूची और उसके क्लाउड अटैचमेंट देख सकते हैं। Apple अपनी गोपनीयता नीति के अनुसार iCloud डेटा संभालता है।",
-  "{0} December 19, 2026": "{0} 19 दिसंबर 2026",
+  "{0} December 20, 2026": "{0} 20 दिसंबर 2026",
   "Reusable checklists": "फिर से इस्तेमाल होने वाली सूचियाँ",
   "App Store release pending": "App Store पर रिलीज़ बाकी है",
   "Weekend packing list": "सप्ताहांत की यात्रा का सामान",
@@ -429,5 +429,9 @@
   "Edit item": "आइटम बदलें",
   "Reset List": "सूची रीसेट करें",
   "Weekend packing list · Tidy Tick": "सप्ताहांत की यात्रा का सामान · Tidy Tick",
-  "How to reuse a checklist on iPhone · Tidy Tick": "iPhone पर चेकलिस्ट फिर से कैसे इस्तेमाल करें · Tidy Tick"
+  "How to reuse a checklist on iPhone · Tidy Tick": "iPhone पर चेकलिस्ट फिर से कैसे इस्तेमाल करें · Tidy Tick",
+  "Analytics settings": "ऐनलिटिक्स सेटिंग",
+  "Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.": "क्या पेज व्यू, क्लिक और स्क्रॉल मापने के लिए Google Analytics को कुकी इस्तेमाल करने की अनुमति दें? आप अपना फ़ैसला कभी भी बदल सकते हैं।",
+  "Decline": "अस्वीकार करें",
+  "Allow": "अनुमति दें"
 }

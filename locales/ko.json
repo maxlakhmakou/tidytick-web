@@ -287,7 +287,7 @@
   "Free cloud generation requires iCloud. To verify the free allowance, the app writes a one-time challenge digest to the app’s public CloudKit database. That record contains no checklist text or prompt. Our Cloudflare gateway reads the record’s creator identifier and derives a pseudonymous identifier to track the allowance. The app attempts to delete the challenge record after verification.": "무료 클라우드 생성은 iCloud을 필요로 합니다. 무료 제한을 확인하기 위해 앱은 한 번만 실행되는 도전 과제의 디지스트를 앱의 공개 CloudKit 데이터베이스에 기록합니다. 이 기록에는 체크리스트 텍스트나 프롬프트가 포함되어 있지 않습니다. Cloudflare 게이트웨이가 기록의 생성자 식별자를 읽고 이를 기반으로 익명 식별자를 도출하여 제한을 추적합니다. 앱은 확인 후 도전 기록을 삭제하려고 시도합니다.",
   "If you allow cloud AI and request it, TidyTick sends your prompt and any relevant checklist text to OpenAI to generate a result. You do not need a separate TidyTick account.": "클라우드 AI를 허용하고 요청하면 TidyTick은 프롬프트와 관련된 체크리스트 텍스트를 OpenAI에 전송하여 결과를 생성합니다. 별도의 TidyTick 계정이 필요 없습니다.",
   "Server-side AI gateway": "서버 사이드 AI 게이트웨이",
-  "Our marketing site may load Google Analytics 4 (GA4) when a measurement ID is configured. GA4 may collect page views, approximate location derived from IP address, device/browser type, and referral source. We do not use the website for cross-site advertising or sell website visitor data.": "마케팅 웹사이트는 측정 ID가 설정되었을 경우 Google Analytics 4(GA4)를 로드할 수 있습니다. GA4는 페이지 조회 수, IP 주소로부터 도출된 약간의 위치 정보, 장치/브라우저 종류, 그리고 리퍼럴 출처를 수집할 수 있습니다. 저희 웹사이트는 사이트 간 광고를 위해 사용되거나 방문자 데이터를 판매하지 않습니다.",
+  "Only with your consent, Google Analytics 4 uses cookies to measure page views, clicks, scrolling, referral sources, browser, device and approximate location. We remember your choice in this browser for 180 days. Use Analytics settings at the bottom of any page to withdraw consent. We do not use these data for advertising or sell them.": "동의한 경우에만 Google Analytics 4가 쿠키로 페이지 조회, 클릭, 스크롤, 유입 경로, 브라우저, 기기 및 대략적인 위치를 분석합니다. 선택 내용은 이 브라우저에 180일 동안 저장됩니다. 각 페이지 하단의 ‘분석 설정’에서 동의를 철회할 수 있습니다. 이 데이터를 판매하거나 광고에 사용하지 않습니다.",
   "We also count requests to our App Store links and redirects to Apple so we can understand which platforms visitors are interested in.": "또한 앱 스토어 링크에 대한 요청과 Apple로의 리디렉션을 세운다. 이를 통해 방문자들이 어떤 플랫폼에 관심이 있는지 파악할 수 있다.",
   "We use Cloudflare Web Analytics to measure page views, visits, referral sources, and page performance. Cloudflare Web Analytics does not use cookies or track individual visitors across websites.": "페이지 조회수, 방문 횟수, 리퍼럴 출처, 페이지 성능을 분석하기 위해 Cloudflare 웹 분석을 사용합니다. Cloudflare 웹 분석은 쿠키를 사용하지 않고 각 사이트 간 개인 방문자들을 추적하지 않습니다.",
   "Website (tidytick.app)": "웹사이트 (tidytick.app)",
@@ -398,7 +398,7 @@
   "TidyTick for Mac": "Mac용 TidyTick",
   "TidyTick for Mac — TidyTick": "Mac용 TidyTick — TidyTick",
   "When sync is enabled, supported lists are saved as Markdown files in iCloud Drive without attachment files. Local attachments stay on your device. Media added using the cloud attachments feature is stored in iCloud. Invited participants can access the shared list and its cloud attachments through Apple CloudKit. Apple handles iCloud data under its privacy policy.": "동기화를 켜면 지원되는 목록이 첨부 파일을 제외한 Markdown 파일로 iCloud Drive에 저장됩니다. 로컬 첨부 파일은 기기에 남습니다. 클라우드 첨부 기능으로 추가한 미디어는 iCloud에 저장됩니다. 초대받은 참여자는 Apple CloudKit을 통해 공유 목록과 해당 클라우드 첨부 파일에 접근할 수 있습니다. Apple은 자체 개인정보 처리방침에 따라 iCloud 데이터를 처리합니다.",
-  "{0} December 19, 2026": "{0} 2026년 12월 19일",
+  "{0} December 20, 2026": "{0} 2026년 12월 20일",
   "Reusable checklists": "다시 쓰는 체크리스트",
   "App Store release pending": "App Store 출시 예정",
   "Weekend packing list": "주말 여행 준비물",
@@ -429,5 +429,9 @@
   "Edit item": "항목 편집",
   "Reset List": "목록 초기화",
   "Weekend packing list · Tidy Tick": "주말 여행 준비물 · Tidy Tick",
-  "How to reuse a checklist on iPhone · Tidy Tick": "iPhone에서 체크리스트 다시 쓰기 · Tidy Tick"
+  "How to reuse a checklist on iPhone · Tidy Tick": "iPhone에서 체크리스트 다시 쓰기 · Tidy Tick",
+  "Analytics settings": "분석 설정",
+  "Allow Google Analytics cookies to measure page views, clicks and scrolling? You can change your choice at any time.": "Google Analytics 쿠키로 페이지 조회, 클릭 및 스크롤을 측정하도록 허용할까요? 언제든지 선택을 변경할 수 있습니다.",
+  "Decline": "거부",
+  "Allow": "허용"
 }

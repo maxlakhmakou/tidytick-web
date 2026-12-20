@@ -4,16 +4,20 @@ This document describes website events emitted by `site.js`.
 
 ## Implementation notes
 
-- The tracker emits events to:
-  - `window.dataLayer` (if present)
-  - `window.gtag` (if present)
-  - `window.plausible` (if present)
-- No PII is sent.
-- Common parameters:
-  - `page_name`
-  - `page_path`
-  - `location`
-  - `label`
+- Property `557071279`, web stream `16591358756`, measurement ID `G-MS5SGEERM6`.
+  The tag loads only on canonical HTTPS pages after opt-in. The local preference
+  expires after 180 days. Analytics settings at the bottom of every page lets a
+  visitor withdraw consent, clear the two GA cookies and stop collection.
+  Cloudflare Web Analytics remains independent. Blank the opt-in ID to disable the Google tag.
+- Keep Enhanced Measurement off. There is one GA `page_view` for standard page reports
+  and one `web_page_view` for the custom funnel. Never add those counts together.
+- The table below describes the site hooks. GA receives `page_name`, the static path
+  without query or fragment, a known referral origin or an empty string, and
+  allowlisted parameters. The hook fields `location` and `label` map to `web_location`
+  and `web_target`. No form values, link URLs or editable checklist text are forwarded.
+- Filter by `app_platform=web` and `analytics_environment=production`. Test with
+  `?debug_analytics=1` in a fresh tab. The tab keeps `qa` for navigation and reloads.
+  Unknown referrers and arbitrary campaign query strings are discarded.
 
 ## Event catalog
 
@@ -24,7 +28,6 @@ This document describes website events emitted by `site.js`.
 | `web_app_store_cta_clicked` | App Store CTA clicks | `location`, `label` |
 | `web_support_cta_clicked` | Support CTA link clicks | `location`, `label` |
 | `web_support_email_clicked` | Support email (`mailto`) clicks | `location`, `label` |
-| `web_privacy_email_clicked` | Privacy email (`mailto`) clicks | `location`, `label` |
 | `web_faq_toggled` | FAQ detail open/close | `location`, `label`, `is_open` |
 | `web_outbound_link_clicked` | `mailto` and external HTTP links | `outbound_type`, `location`, `label` |
 | `web_scroll_depth_reached` | First hit of 25/50/75/90% scroll depth | `depth_percent`, `location`, `label` |
@@ -41,10 +44,10 @@ placement (`header`, `hero`, `bottom`, `store_picker`, or `prelaunch`) for confi
 ## QA checklist
 
 1. Open a page with `?debug_analytics=1` query parameter.
-2. Click nav and CTA links.
+2. Verify there are no Google requests before consent or after refusal. Use Analytics settings to opt in and click nav and CTA links.
 3. Expand/collapse FAQ entries.
 4. Scroll down to at least 90%.
-5. Verify console contains `[tidytick-analytics]` logs for each event.
+5. Check the network payload and GA4 Realtime. Withdraw consent and check the cookies and subsequent page loads. Close the QA tab.
 
 ## Aggregate traffic report
 
@@ -78,4 +81,4 @@ The aggregate report also groups guide page loads and referrer channels in
 The packing editor has no network or persistent storage API. Labels, checked
 states and copied text must never be event parameters. The copy button uses
 the clipboard only in response to a click. Static list items remain readable
-without JavaScript. No GA4 measurement ID is enabled by this change.
+without JavaScript.
